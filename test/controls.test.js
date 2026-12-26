@@ -8,7 +8,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { WFS_THEATER_BUTTON, wfsHidingRule } = require('../controls.js');
+const { WFS_THEATER_BUTTON } = require('../controls.js');
 
 // Just enough DOM for these selectors: tags, classes, ids, descendant
 // combinators and selector lists. Node has no DOM and the repo takes no
@@ -117,57 +117,4 @@ test('an injected control that renders nothing is not a theater button', () => {
   // the 0.5.4 report with ytp-injected-control:0.
   const empty = MIGRATED_BAR.replace(/<yt-theater-mode-button[\s\S]*?<\/yt-theater-mode-button>/, '');
   assert.equal(querySelector(parse(empty), WFS_THEATER_BUTTON), null);
-});
-
-function ourButton() {
-  const el = querySelector(parse(MIGRATED_BAR), '#wfs-button');
-  el.matches = (selector) => {
-    if (selector.includes('::')) throw new SyntaxError('pseudo-element');
-    return matches(el, selector);
-  };
-  return el;
-}
-
-const rule = (selectorText, display) => ({ selectorText, style: { display } });
-
-test('a YouTube rule hiding the button is reported with its selector', () => {
-  const sheets = [{
-    href: 'https://www.youtube.com/s/player/e03ac44d/www-player.css',
-    cssRules: [
-      rule('.ytp-delhi-modern .ytp-button.ytp-expand-right-bottom-section-button', 'none'),
-      rule('.html5-main-video::-webkit-media-controls', 'none'),
-      rule('.ytp-right-controls-right .ytp-button', 'flex'),
-      rule('.ytp-right-controls-right .ytp-button', 'none'),
-    ],
-  }];
-  assert.deepEqual(wfsHidingRule(ourButton(), sheets), {
-    source: 'www.youtube.com',
-    selector: '.ytp-right-controls-right .ytp-button',
-  });
-});
-
-test('a rule from anywhere else is reported without its selector', () => {
-  const style = [{ href: null, cssRules: [rule('#wfs-button', 'none')] }];
-  assert.deepEqual(wfsHidingRule(ourButton(), style), { source: 'inline' });
-  const other = [{ href: 'https://example.com/a.css', cssRules: [rule('.wfs-button', 'none')] }];
-  assert.deepEqual(wfsHidingRule(ourButton(), other), { source: 'other' });
-});
-
-test('media rules count only while their query matches', () => {
-  const sheets = [{
-    href: 'https://www.youtube.com/s/player/e03ac44d/www-player.css',
-    cssRules: [{ media: { mediaText: '(max-width: 400px)' }, cssRules: [rule('.wfs-button', 'none')] }],
-  }];
-  assert.equal(wfsHidingRule(ourButton(), sheets, () => false), null);
-  assert.equal(wfsHidingRule(ourButton(), sheets, () => true).selector, '.wfs-button');
-});
-
-test('unreadable sheets are skipped, and nothing found is null', () => {
-  const crossOrigin = {
-    href: 'https://fonts.googleapis.com/css',
-    get cssRules() {
-      throw new Error('SecurityError');
-    },
-  };
-  assert.equal(wfsHidingRule(ourButton(), [crossOrigin]), null);
 });

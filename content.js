@@ -23,8 +23,7 @@
     if (window.wfsCrumb) window.wfsCrumb(category, message, data);
   };
 
-  // Every YouTube selector the extension leans on, in one place so the health
-  // check below and the code that uses them cannot drift apart.
+  // Every YouTube selector the extension leans on, in one place.
   const SEL = {
     rightControls: '.ytp-right-controls',
     fullscreenButton: '.ytp-fullscreen-button',
@@ -1009,107 +1008,6 @@
     }
   }
 
-  // YouTube renaming a class does not throw. Every lookup above is guarded and
-  // simply returns early, so the extension goes quiet instead of breaking
-  // loudly. This is the only thing that notices.
-  const HEALTH_DELAY_MS = 15000;
-  const HEALTH_MAX_DEFERRALS = 4;
-  const HEALTH_SELECTORS = ['rightControls', 'fullscreenButton', 'sizeButton', 'watchContainer'];
-  let healthTimer = null;
-  let healthDeferrals = 0;
-  const HEALTH_SKELETON_STRIKES = 3;
-  let healthSkeletonStrikes = 0;
-
-  function scheduleHealthCheck() {
-    clearTimeout(healthTimer);
-    healthDeferrals = 0;
-    healthSkeletonStrikes = 0;
-    healthTimer = setTimeout(runHealthCheck, HEALTH_DELAY_MS);
-  }
-
-  function runHealthCheck() {
-    // An ad swaps out the control bar and a background tab may never lay the
-    // player out at all. A frame still owed means rendering has stopped while
-    // the page reads as visible, so the injectors simply have not had a turn.
-    // None of those mean YouTube changed, so wait instead.
-    // The skeleton player has every control and a working video, just no
-    // watch container around it yet, so checking it reads as a rename.
-    const player = document.querySelector(SEL.player);
-    const ready = isWatchPage() && !isAdPlaying() &&
-      document.visibilityState === 'visible' &&
-      !!document.querySelector(SEL.video) &&
-      !pending;
-    const inSkeleton = !!(player && player.closest(SEL.skeletonPlayer));
-    // A tab brought forward still shows the skeleton for the moment YouTube
-    // needs to mount, so only checks that found it visible and stuck count.
-    healthSkeletonStrikes = ready && inSkeleton ? healthSkeletonStrikes + 1 : 0;
-    if (healthSkeletonStrikes >= HEALTH_SKELETON_STRIKES) {
-      // Visible and stuck for 30 seconds: the watch page never mounted.
-      LOG('health check failed: playerInSkeleton');
-      CRUMB('health', 'check failed', { broken: 'playerInSkeleton', passes: workPasses });
-      if (window.wfsReport) window.wfsReport(['playerInSkeleton']);
-      return;
-    }
-    if (!ready || inSkeleton) {
-      if (healthDeferrals++ < HEALTH_MAX_DEFERRALS) {
-        healthTimer = setTimeout(runHealthCheck, HEALTH_DELAY_MS);
-      }
-      return;
-    }
-
-    const broken = HEALTH_SELECTORS.filter((name) => !document.querySelector(SEL[name]));
-
-    const btn = document.getElementById(BUTTON_ID);
-    if (!btn) broken.push('buttonNotInjected');
-    else if (btn.getBoundingClientRect().width === 0) {
-      // Zero width only means something when YouTube's own controls are
-      // showing. An unplayable video, a hidden player or a bar YouTube has
-      // taken down hides ours along with its own, and that is correct.
-      const inOverlay = !!btn.closest('#' + OVERLAY_ID);
-      const ref = document.querySelector(inOverlay ? SEL.player : SEL.fullscreenButton);
-      if (ref && ref.getBoundingClientRect().width > 0) {
-        // Issue 848 always pairs this with YouTube's controls migration (the
-        // size button swapped for an injected one) and has not been
-        // reproduced, so record what hides it: our own computed style and
-        // parent, which controls share the bar, and where display:none comes
-        // from (an inline style, a rule the page can read, or neither).
-        const style = getComputedStyle(btn);
-        // Other extensions add buttons to this bar too; their class names
-        // would say what else is installed, so only YouTube's and ours go out.
-        const firstClass = (el) => {
-          const name = el && el.classList[0];
-          return name && /^(ytp|wfs)-/.test(name) ? name : 'other';
-        };
-        const group = btn.parentElement;
-        CRUMB('health', 'button hidden beside visible controls', {
-          host: inOverlay ? 'overlay' : 'bar',
-          display: style.display,
-          visibility: style.visibility,
-          parent: firstClass(group),
-          parentWidth: group ? Math.round(group.getBoundingClientRect().width) : null,
-          siblings: group ? Array.from(group.children, (el) =>
-            firstClass(el) + ':' + Math.round(el.getBoundingClientRect().width)).join(',') : '',
-          inlineDisplay: btn.style.display,
-          hiddenAttr: btn.hidden,
-          sameId: document.querySelectorAll('#' + BUTTON_ID).length,
-          rule: wfsHidingRule(btn, document.styleSheets, (q) => matchMedia(q).matches) || 'none',
-        });
-        broken.push('buttonInvisible');
-      }
-    }
-
-    // Only checkable once YouTube has actually built the settings panel, which
-    // it does lazily, and only while the top level is the panel on screen.
-    // Absent panel means "unknown", not "broken".
-    const panel = getSettingsPanelMenu();
-    if (panel && !panel.querySelector('.' + MENU_ROW_CLASS)) broken.push('menuItemsNotInjected');
-
-    if (!broken.length) return;
-    LOG('health check failed:', broken.join(', '));
-    CRUMB('health', 'check failed', { broken: broken.join(','), passes: workPasses });
-    if (window.wfsReport) window.wfsReport(broken);
-  }
-
   function isPlayerMenuOpen() {
     return Array.from(document.querySelectorAll('.ytp-settings-menu, .ytp-popup')).some(isShown);
   }
@@ -1215,7 +1113,6 @@
     // Deliberately no URL — which video is being watched is none of our business.
     CRUMB('navigation', 'yt-navigate-finish', { watchPage: isWatchPage() });
     lastAutoSrc = null;
-    if (isWatchPage()) scheduleHealthCheck();
     if (!isWatchPage() && isActive()) {
       setActive(false);
     }
@@ -1230,6 +1127,5 @@
   loadSettings().then(() => {
     LOG('settings loaded', settings);
     scheduleWork();
-    if (isWatchPage()) scheduleHealthCheck();
   });
 })();
