@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- **All telemetry.** The opt-in breakage reports are gone: the extension no longer collects or
+  transmits any user, page, video, or diagnostic data, and the manifest declares no data
+  collection. A Firefox profile that previously granted the `technicalAndInteraction`
+  data-collection permission may keep that inert grant in `about:addons` until it is revoked
+  there; nothing in the extension can use it.
+- **Release notes in the popup.** The "What's new" notice and the collapsible release-notes
+  section, along with the toolbar update dot, are gone. `CHANGELOG.md` remains the record of
+  what changed.
+
 ## [0.5.5] - 2026-12-24
 
 ### Added
