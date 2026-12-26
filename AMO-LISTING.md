@@ -37,9 +37,7 @@ No paywall. No subscription. No nag prompts. MIT licensed.
 
 **Privacy**
 
-The extension only runs on youtube.com and stores your settings in your browser's sync storage. It has no analytics, no tracking and no ads, and nothing is sold.
-
-The one exception is breakage reports, which are off until you turn them on. YouTube changes its player often, and when it does this extension can stop working without any visible error. With the setting on, it notices and reports which piece broke, so it gets fixed quickly. A report is a list of internal YouTube element names plus the last few extension actions. It never includes the page address, the video, or anything you type. You can revoke it at any time in about:addons. Full policy: [privacy policy](https://docs.dorzairi.com/docs/5a8eb82d-4734-4ca3-8a4c-7d19c06787ce/).
+The extension only runs on youtube.com and stores your settings in your browser's sync storage. It has no analytics, no tracking, no ads and no data collection, and nothing is sold.
 
 **Source code and bug reports**
 
@@ -70,9 +68,7 @@ The most popular windowed-fullscreen extension moved its main features behind a 
 No paywall. No subscription. No nag prompts. MIT licensed.
 
 PRIVACY
-The extension only runs on youtube.com and stores your settings in your browser's sync storage. It has no analytics, no tracking and no ads, and nothing is sold.
-
-The one exception is breakage reports, which are off until you turn them on. YouTube changes its player often, and when it does this extension can stop working without any visible error. With the setting on, it notices and reports which piece broke, so it gets fixed quickly. A report is a list of internal YouTube element names plus the last few extension actions. It never includes the page address, the video, or anything you type. You can turn it off at any time in the extension's settings.
+The extension only runs on youtube.com and stores your settings in your browser's sync storage. It has no analytics, no tracking, no ads and no data collection, and nothing is sold.
 
 SOURCE CODE AND BUG REPORTS
 https://github.com/MashdorDev/window-fullscreen-for-youtube

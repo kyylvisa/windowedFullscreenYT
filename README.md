@@ -94,7 +94,6 @@ Open settings by clicking the toolbar icon (after pinning the extension), or use
 | `hideMasthead` | on | Hide YouTube's top bar (hover to reveal) |
 | `hideSidebar` | on | Hide related videos sidebar. Stays visible while live chat is open, since chat lives in that column; hides again once you close chat |
 | `hideComments` | on | Hide comments (ignored in scrollable mode) |
-| `healthReporting` | off | Opt-in breakage reports when a YouTube change stops the extension working |
 
 ## Support
 
