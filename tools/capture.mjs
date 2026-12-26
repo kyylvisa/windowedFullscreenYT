@@ -105,25 +105,6 @@ const SCENARIOS = [
     scale: 2,
     format: 'png',
     fullPage: true,
-    setup: async (page) => {
-      // Pretend an update just landed so the notice is in the shot.
-      await evaluate(page, `new Promise(r => chrome.storage.local.set({ lastSeenVersion: '0.0.1' }, r))`);
-      await page.send('Page.reload');
-      await wait(1200);
-    },
-  },
-  {
-    name: 'release-notes',
-    surface: 'options',
-    viewport: { width: 460, height: 1000 },
-    scale: 2,
-    format: 'png',
-    where: '.changelog',
-    pad: 12,
-    setup: async (page) => {
-      await evaluate(page, `document.querySelector('.changelog details').open = true; 1`);
-      await wait(400);
-    },
   },
   {
     name: 'windowed-fullscreen',

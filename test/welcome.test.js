@@ -1,9 +1,7 @@
 // node --test
 //
 // The welcome tab opens once, on a fresh install. Opening it on every update
-// would put a tab in front of every existing user each release, and the
-// install branch also has to keep recording lastSeenVersion, or a new user's
-// first update shows highlights from releases they never had.
+// would put a tab in front of every existing user each release.
 
 const test = require('node:test');
 const assert = require('node:assert');
@@ -16,35 +14,20 @@ const BACKGROUND = fs.readFileSync(path.join(ROOT, 'background.js'), 'utf8');
 
 // Runs background.js against a stub of the extension API and returns what the
 // onInstalled handler did.
-function install(details, stored = {}) {
+function install(details) {
   const opened = [];
-  const local = { ...stored };
   let onInstalled;
   const chrome = {
-    runtime: {
-      getManifest: () => ({ version: '1.2.0' }),
-      onInstalled: { addListener: (fn) => { onInstalled = fn; } },
-    },
-    storage: {
-      local: {
-        get: async (defaults) => ({ ...defaults, ...local }),
-        set: async (values) => { Object.assign(local, values); },
-      },
-    },
+    runtime: { onInstalled: { addListener: (fn) => { onInstalled = fn; } } },
     tabs: { create: async (props) => { opened.push(props.url); } },
-    action: { setBadgeText() {}, setBadgeBackgroundColor() {} },
   };
   vm.runInNewContext(BACKGROUND, { chrome });
   onInstalled(details);
-  return { opened, local };
+  return { opened };
 }
 
 test('a fresh install opens the welcome page', () => {
   assert.deepEqual(install({ reason: 'install' }).opened, ['welcome.html']);
-});
-
-test('a fresh install still records the running version for the update notice', () => {
-  assert.equal(install({ reason: 'install' }).local.lastSeenVersion, '1.2.0');
 });
 
 test('an update does not open the welcome page', () => {

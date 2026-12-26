@@ -131,81 +131,6 @@
     el.addEventListener('change', () => save({ [key]: el.checked }));
   }
 
-  // --- What's new --------------------------------------------------------
-  //
-  // Shown once. Opening the popup is itself the acknowledgement, so the version
-  // is marked seen as it renders: the notice is gone next time whether or not
-  // the X was used. background.js is what decides there is anything to show, by
-  // recording the version the update came from.
-
-  function clearUpdateBadge() {
-    try {
-      chrome.action.setBadgeText({ text: '' });
-    } catch (e) {
-      // Badges are cosmetic; an older browser without action.setBadgeText must
-      // not take the settings page down with it.
-    }
-  }
-
-  function renderWhatsNew() {
-    const section = document.getElementById('whats-new');
-    const list = document.getElementById('whats-new-list');
-    const title = document.getElementById('whats-new-title');
-    const dismiss = document.getElementById('whats-new-dismiss');
-    const current = chrome.runtime.getManifest().version;
-
-    dismiss.addEventListener('click', () => { section.hidden = true; });
-
-    chrome.storage.local.get({ lastSeenVersion: null }, ({ lastSeenVersion }) => {
-      if (!lastSeenVersion || lastSeenVersion === current) return;
-      const entries = WFS_WHATS_NEW.highlightsSince(lastSeenVersion, current);
-
-      title.textContent = entries.length ? 'New in ' + entries[0].version : 'Updated to ' + current;
-      for (const entry of entries) {
-        for (const text of entry.highlights) {
-          const li = document.createElement('li');
-          li.textContent = text;
-          list.appendChild(li);
-        }
-      }
-      section.hidden = false;
-
-      chrome.storage.local.set({ lastSeenVersion: current });
-      clearUpdateBadge();
-    });
-  }
-
-  // Same source as the update notice: the highlights people would actually
-  // notice, not the repo-facing record. Collapsed by default because a popup is
-  // capped at 800px tall and this list only grows.
-  function renderChangelog() {
-    const current = chrome.runtime.getManifest().version;
-    const entries = WFS_WHATS_NEW.releasedUpTo(current);
-    if (!entries.length) return;
-
-    const body = document.getElementById('changelog-body');
-    for (const entry of entries) {
-      const heading = document.createElement('h3');
-      heading.textContent = entry.version;
-      if (entry.version === current) {
-        const badge = document.createElement('span');
-        badge.className = 'changelog-badge';
-        badge.textContent = 'installed';
-        heading.appendChild(badge);
-      }
-      const list = document.createElement('ul');
-      for (const text of entry.highlights) {
-        const item = document.createElement('li');
-        item.textContent = text;
-        list.appendChild(item);
-      }
-      body.append(heading, list);
-    }
-
-    document.getElementById('changelog-current').textContent = 'v' + current;
-    document.getElementById('changelog-section').hidden = false;
-  }
-
   resetBtn.addEventListener('click', () => {
     chrome.storage.sync.set(DEFAULTS, () => {
       load();
@@ -231,6 +156,4 @@
   readfollowStore.href = readfollowStore.dataset[isFirefox ? 'firefox' : 'chrome'];
 
   load();
-  renderWhatsNew();
-  renderChangelog();
 })();

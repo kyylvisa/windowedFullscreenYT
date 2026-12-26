@@ -43,7 +43,6 @@ Built for ultrawide and dual-monitor users who lose real estate to YouTube's let
 - **Hover-to-reveal masthead** — search bar fades in when you move the cursor to the top edge
 - **Live chat side-panel** — dedicated chat toggle button on live/post-live videos with a draggable resize handle. Choose sticky chat (always pinned to right) or non-sticky (scrolls with the page)
 - **Native YouTube integration** — a "Window fullscreen" entry in YouTube's own gear menu, opening a panel built from YouTube's markup
-- **Release notes in the popup** — a dot on the toolbar icon after an update, the highlights for the versions you missed, and every past release under a collapsible section
 - **Follows your system light/dark preference**, with visible focus rings throughout
 - **Smooth transitions** that respect `prefers-reduced-motion`
 

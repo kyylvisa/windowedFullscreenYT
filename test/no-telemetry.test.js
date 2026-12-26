@@ -37,6 +37,7 @@ const BANNED = [
   'wfsReport',
   'wfs-event',
   'Breakage reports',
+  'Tell the developer when YouTube breaks this',
 ];
 
 test('the shipped file set is the root files web-ext does not ignore', () => {
