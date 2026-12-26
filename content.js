@@ -19,9 +19,6 @@
   const PANEL_TITLE = 'Window fullscreen';
   const MIN_CHAT_WIDTH = 280;
   const LOG = (...a) => console.log('[WFS]', ...a);
-  const CRUMB = (category, message, data) => {
-    if (window.wfsCrumb) window.wfsCrumb(category, message, data);
-  };
 
   // Every YouTube selector the extension leans on, in one place.
   const SEL = {
@@ -121,7 +118,6 @@
     const btn = getWatchContainer() && document.querySelector(SEL.sizeButton);
     if (btn && btn.closest(SEL.skeletonPlayer)) {
       if (skeletonWaits >= THEATER_SKELETON_WAITS) {
-        CRUMB('youtube', 'theater mode unavailable, player still in skeleton');
         return;
       }
       const waited = skeletonWaits + (document.hidden ? 0 : 1);
@@ -130,14 +126,11 @@
     }
     if (retries <= 0) {
       if (!clicked) {
-        CRUMB('youtube', 'theater mode unavailable');
         return;
       }
       // The size button is still there but clicking it no longer produces
       // theater mode, which breaks the whole feature just as thoroughly.
       LOG('health check failed: theaterModeFailed');
-      CRUMB('youtube', 'theater mode never engaged');
-      if (window.wfsReport) window.wfsReport(['theaterModeFailed']);
       return;
     }
     const usable = !!btn && btn.getBoundingClientRect().width > 0;
@@ -163,7 +156,6 @@
 
   function saveSetting(key, value) {
     settings[key] = value;
-    CRUMB('settings', key, { value: value });
     try {
       chrome.storage.sync.set({ [key]: value });
     } catch (e) {
@@ -288,10 +280,6 @@
   // its update, so the change lands in its snapshot instead of cancelling it.
   function setActive(on, morph = true) {
     theaterAttempt++;
-    CRUMB('ui', on ? 'enter windowed fullscreen' : 'exit windowed fullscreen', {
-      theater: isInTheaterMode(),
-      chat: isChatAvailable(),
-    });
     let clickTheater = false;
     if (on) {
       initialTheaterState = isInTheaterMode();
@@ -427,7 +415,6 @@
   function toggleChat() {
     const chat = getChatElement();
     if (!chat) return;
-    CRUMB('ui', 'toggle chat', { collapsed: chat.hasAttribute('collapsed') });
     const nativeBtn =
       chat.querySelector('#show-hide-button button') ||
       chat.querySelector('#show-hide-button [role="button"]') ||
@@ -550,7 +537,6 @@
     // leaving theater, and YouTube is mid-transition for it right now.
     theaterObserver = new MutationObserver(() => {
       if (isActive() && !isInTheaterMode() && !document.documentElement.classList.contains(MORPH_CLASS)) {
-        CRUMB('youtube', 'theater mode dropped, exiting');
         setActive(false, false);
       }
     });
@@ -950,7 +936,6 @@
     if (video.src === lastAutoSrc) return;
     lastAutoSrc = video.src;
     if (!isActive()) {
-      CRUMB('ui', 'auto-enter on new video');
       setActive(true);
     }
   }
@@ -1111,7 +1096,6 @@
 
   window.addEventListener('yt-navigate-finish', () => {
     // Deliberately no URL — which video is being watched is none of our business.
-    CRUMB('navigation', 'yt-navigate-finish', { watchPage: isWatchPage() });
     lastAutoSrc = null;
     if (!isWatchPage() && isActive()) {
       setActive(false);

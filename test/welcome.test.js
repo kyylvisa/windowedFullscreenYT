@@ -20,14 +20,11 @@ function install(details, stored = {}) {
   const opened = [];
   const local = { ...stored };
   let onInstalled;
-  const event = () => ({ addListener() {} });
   const chrome = {
     runtime: {
       getManifest: () => ({ version: '1.2.0' }),
-      onMessage: event(),
       onInstalled: { addListener: (fn) => { onInstalled = fn; } },
     },
-    permissions: { onRemoved: event() },
     storage: {
       local: {
         get: async (defaults) => ({ ...defaults, ...local }),
@@ -37,7 +34,7 @@ function install(details, stored = {}) {
     tabs: { create: async (props) => { opened.push(props.url); } },
     action: { setBadgeText() {}, setBadgeBackgroundColor() {} },
   };
-  vm.runInNewContext(BACKGROUND, { chrome, crypto, fetch });
+  vm.runInNewContext(BACKGROUND, { chrome });
   onInstalled(details);
   return { opened, local };
 }

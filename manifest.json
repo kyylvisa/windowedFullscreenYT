@@ -26,7 +26,7 @@
   "content_scripts": [
     {
       "matches": ["*://www.youtube.com/*"],
-      "js": ["errors.js", "hotkey.js", "controls.js", "content.js"],
+      "js": ["hotkey.js", "controls.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
     }
@@ -40,13 +40,11 @@
       "id": "window-fullscreen-for-youtube@dorzairi.dev",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
-        "required": ["none"],
-        "optional": ["technicalAndInteraction"]
+        "required": ["none"]
       }
     }
   },
   "data_collection_permissions": {
-    "required": ["none"],
-    "optional": ["technicalAndInteraction"]
+    "required": ["none"]
   }
 }
