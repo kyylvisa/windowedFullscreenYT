@@ -1,15 +1,16 @@
 ---
 name: Bug report
 about: Something isn't working
-title: ''
+title: ""
 labels: bug
-assignees: ''
+assignees: ""
 ---
 
 **What's wrong**
 A clear description of the bug.
 
 **Steps to reproduce**
+
 1. Go to '…'
 2. Click '…'
 3. See error
@@ -21,6 +22,7 @@ What you expected to happen.
 What actually happened. Screenshots are great if visual.
 
 **Environment**
+
 - Browser + version (e.g., Firefox 142.0)
 - Extension version (e.g., 0.2.4)
 - OS (Windows 11 / macOS 14 / Ubuntu 24.04)

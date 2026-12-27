@@ -83,17 +83,17 @@ https://github.com/MashdorDev/window-fullscreen-for-youtube
 
 By AMO preview id, in listing order:
 
-| Preview | Caption |
-|---------|---------|
-| 375619 | Live chat docked beside the player |
-| 375620 | The player fills the window, with the button next to YouTube's fullscreen button |
-| 375621 | Settings: hotkey, auto-enter, scrollable mode, sticky chat and what to hide |
-| 375622 | Windowed, not OS fullscreen: your tabs and toolbar stay put |
-| 375623 | Scrollable mode: scroll down to the description and comments |
-| 375624 | Three toggles added to YouTube's own gear menu |
-| 375625 | A live stream with the chat side panel |
-| 375626 | Sticky chat stays on the right while you read the comments |
-| 375627 | Drag the chat edge to make it as wide as you like |
+| Preview | Caption                                                                          |
+| ------- | -------------------------------------------------------------------------------- |
+| 375619  | Live chat docked beside the player                                               |
+| 375620  | The player fills the window, with the button next to YouTube's fullscreen button |
+| 375621  | Settings: hotkey, auto-enter, scrollable mode, sticky chat and what to hide      |
+| 375622  | Windowed, not OS fullscreen: your tabs and toolbar stay put                      |
+| 375623  | Scrollable mode: scroll down to the description and comments                     |
+| 375624  | Three toggles added to YouTube's own gear menu                                   |
+| 375625  | A live stream with the chat side panel                                           |
+| 375626  | Sticky chat stays on the right while you read the comments                       |
+| 375627  | Drag the chat edge to make it as wide as you like                                |
 
 ## Screenshot guide
 
@@ -107,6 +107,7 @@ Take 4-6 screenshots showing the extension in action. Recommended captures:
 6. **Before / after**: native YouTube fullscreen on ultrawide (with black bars) next to our windowed fullscreen (filling the browser). Optional but persuasive.
 
 For AMO requirements:
+
 - PNG or JPG
 - Minimum 1280×800
 - Show actual functionality, not promotional copy overlays

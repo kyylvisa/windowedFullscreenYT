@@ -24,14 +24,14 @@ Built for ultrawide and dual-monitor users who lose real estate to YouTube's let
 
 <p align="center"><em>Windowed fullscreen: the player fills the whole browser window — no OS-level fullscreen, so your tabs, address bar, and taskbar stay put.</em></p>
 
-| | |
-|:---:|:---:|
-| <img src="Assets/Chrome/controls.jpg" alt="Native windowed-fullscreen button in YouTube's player control bar" width="420"> | <img src="Assets/Chrome/Settings.png" alt="Toggles added inside YouTube's gear menu" width="420"> |
-| **Native player button** — added right into YouTube's control bar, not a floating widget. | **Gear-menu toggles** — the common options live inside YouTube's own settings menu. |
-| <img src="Assets/Chrome/StickyChat.jpg" alt="Live chat pinned to the right edge in windowed fullscreen" width="420"> | <img src="Assets/Chrome/ScrollableChat.png" alt="Scrollable mode keeps comments and related videos reachable" width="420"> |
-| **Sticky chat** — live chat pinned to the right edge, with a draggable resize handle. | **Scrollable mode** — keep the player large and scroll down to comments. |
-| <img src="Assets/Chrome/Search.jpg" alt="Hover to reveal YouTube's search bar at the top edge" width="420"> | <img src="Assets/Chrome/extension.png" alt="The extension's full options page" width="420"> |
-| **Hover-to-reveal masthead** — the search bar fades in at the top edge. | **Options page** — configurable hotkey and granular show/hide controls. |
+|                                                                                                                            |                                                                                                                            |
+| :------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------: |
+| <img src="Assets/Chrome/controls.jpg" alt="Native windowed-fullscreen button in YouTube's player control bar" width="420"> |             <img src="Assets/Chrome/Settings.png" alt="Toggles added inside YouTube's gear menu" width="420">              |
+|                 **Native player button** — added right into YouTube's control bar, not a floating widget.                  |                    **Gear-menu toggles** — the common options live inside YouTube's own settings menu.                     |
+|    <img src="Assets/Chrome/StickyChat.jpg" alt="Live chat pinned to the right edge in windowed fullscreen" width="420">    | <img src="Assets/Chrome/ScrollableChat.png" alt="Scrollable mode keeps comments and related videos reachable" width="420"> |
+|                   **Sticky chat** — live chat pinned to the right edge, with a draggable resize handle.                    |                          **Scrollable mode** — keep the player large and scroll down to comments.                          |
+|        <img src="Assets/Chrome/Search.jpg" alt="Hover to reveal YouTube's search bar at the top edge" width="420">         |                <img src="Assets/Chrome/extension.png" alt="The extension's full options page" width="420">                 |
+|                          **Hover-to-reveal masthead** — the search bar fades in at the top edge.                           |                          **Options page** — configurable hotkey and granular show/hide controls.                           |
 
 ## Features
 
@@ -84,15 +84,15 @@ The incumbent extension (YouTube Windowed FullScreen by navi.jador) pioneered th
 
 Open settings by clicking the toolbar icon (after pinning the extension), or use the **Window fullscreen** entry inside YouTube's gear menu for the common toggles:
 
-| Setting | Default | Description |
-|---|---|---|
-| `hotkey` | `Shift+F` | Toggle hotkey, modifier combos supported (e.g. `Ctrl+Alt+W`) |
-| `autoToggle` | off | Auto-enter windowed fullscreen on each new video |
-| `scrollableMode` | off | Allow scrolling beneath the player to reach comments |
-| `stickyChat` | on | Pin chat to the right edge (live videos); off = chat scrolls with page |
-| `hideMasthead` | on | Hide YouTube's top bar (hover to reveal) |
-| `hideSidebar` | on | Hide related videos sidebar. Stays visible while live chat is open, since chat lives in that column; hides again once you close chat |
-| `hideComments` | on | Hide comments (ignored in scrollable mode) |
+| Setting          | Default   | Description                                                                                                                          |
+| ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `hotkey`         | `Shift+F` | Toggle hotkey, modifier combos supported (e.g. `Ctrl+Alt+W`)                                                                         |
+| `autoToggle`     | off       | Auto-enter windowed fullscreen on each new video                                                                                     |
+| `scrollableMode` | off       | Allow scrolling beneath the player to reach comments                                                                                 |
+| `stickyChat`     | on        | Pin chat to the right edge (live videos); off = chat scrolls with page                                                               |
+| `hideMasthead`   | on        | Hide YouTube's top bar (hover to reveal)                                                                                             |
+| `hideSidebar`    | on        | Hide related videos sidebar. Stays visible while live chat is open, since chat lives in that column; hides again once you close chat |
+| `hideComments`   | on        | Hide comments (ignored in scrollable mode)                                                                                           |
 
 ## Support
 
