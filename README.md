@@ -3,10 +3,9 @@
 [![CI](https://github.com/MashdorDev/window-fullscreen-for-youtube/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MashdorDev/window-fullscreen-for-youtube/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MashdorDev/window-fullscreen-for-youtube?label=release)](https://github.com/MashdorDev/window-fullscreen-for-youtube/releases/latest)
 [![Mozilla Add-on](https://img.shields.io/amo/v/window-fullscreen-for-youtube?label=firefox)](https://addons.mozilla.org/en-US/firefox/addon/window-fullscreen-for-youtube/)
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jghckcdnmagoohfbjplpfjbnbkpfcekl?label=chrome)](https://chromewebstore.google.com/detail/window-fullscreen-for-you/jghckcdnmagoohfbjplpfjbnbkpfcekl)
 [![License](https://img.shields.io/github/license/MashdorDev/window-fullscreen-for-youtube)](./LICENSE)
 
-A free, open-source Firefox + Chrome extension that gives YouTube a real windowed-fullscreen mode — the player fills the browser window without going OS-level fullscreen.
+A free, open-source Firefox extension that gives YouTube a real windowed-fullscreen mode — the player fills the browser window without going OS-level fullscreen.
 
 Built for ultrawide and dual-monitor users who lose real estate to YouTube's letterboxing in native fullscreen, and for anyone who wants a bigger player while keeping the browser chrome accessible.
 
@@ -19,19 +18,19 @@ Built for ultrawide and dual-monitor users who lose real estate to YouTube's let
 <p align="center"><em>Watch the 20-second demo (click the image).</em></p>
 
 <p align="center">
-  <img src="Assets/Chrome/fullwindowed.jpg" alt="Windowed fullscreen — the video fills the entire browser window while the tabs and address bar stay visible" width="100%">
+  <img src="Assets/Firefox/fullwindowed.jpg" alt="Windowed fullscreen — the video fills the entire browser window while the tabs and address bar stay visible" width="100%">
 </p>
 
 <p align="center"><em>Windowed fullscreen: the player fills the whole browser window — no OS-level fullscreen, so your tabs, address bar, and taskbar stay put.</em></p>
 
-|                                                                                                                            |                                                                                                                            |
-| :------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------: |
-| <img src="Assets/Chrome/controls.jpg" alt="Native windowed-fullscreen button in YouTube's player control bar" width="420"> |             <img src="Assets/Chrome/Settings.png" alt="Toggles added inside YouTube's gear menu" width="420">              |
-|                 **Native player button** — added right into YouTube's control bar, not a floating widget.                  |                    **Gear-menu toggles** — the common options live inside YouTube's own settings menu.                     |
-|    <img src="Assets/Chrome/StickyChat.jpg" alt="Live chat pinned to the right edge in windowed fullscreen" width="420">    | <img src="Assets/Chrome/ScrollableChat.png" alt="Scrollable mode keeps comments and related videos reachable" width="420"> |
-|                   **Sticky chat** — live chat pinned to the right edge, with a draggable resize handle.                    |                          **Scrollable mode** — keep the player large and scroll down to comments.                          |
-|        <img src="Assets/Chrome/Search.jpg" alt="Hover to reveal YouTube's search bar at the top edge" width="420">         |                <img src="Assets/Chrome/extension.png" alt="The extension's full options page" width="420">                 |
-|                          **Hover-to-reveal masthead** — the search bar fades in at the top edge.                           |                          **Options page** — configurable hotkey and granular show/hide controls.                           |
+|                                                                                                                             |                                                                                                                             |
+| :-------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------: |
+| <img src="Assets/Firefox/controls.jpg" alt="Native windowed-fullscreen button in YouTube's player control bar" width="420"> |             <img src="Assets/Firefox/Settings.png" alt="Toggles added inside YouTube's gear menu" width="420">              |
+|                  **Native player button** — added right into YouTube's control bar, not a floating widget.                  |                     **Gear-menu toggles** — the common options live inside YouTube's own settings menu.                     |
+|    <img src="Assets/Firefox/StickyChat.jpg" alt="Live chat pinned to the right edge in windowed fullscreen" width="420">    | <img src="Assets/Firefox/ScrollableChat.png" alt="Scrollable mode keeps comments and related videos reachable" width="420"> |
+|                    **Sticky chat** — live chat pinned to the right edge, with a draggable resize handle.                    |                          **Scrollable mode** — keep the player large and scroll down to comments.                           |
+|        <img src="Assets/Firefox/Search.jpg" alt="Hover to reveal YouTube's search bar at the top edge" width="420">         |                <img src="Assets/Firefox/extension.png" alt="The extension's full options page" width="420">                 |
+|                           **Hover-to-reveal masthead** — the search bar fades in at the top edge.                           |                           **Options page** — configurable hotkey and granular show/hide controls.                           |
 
 ## Features
 
@@ -52,19 +51,11 @@ Every feature is free, forever — no paywall, no subscription, no nag prompts. 
 
 **Firefox:** [Install from Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/window-fullscreen-for-youtube/) — reviewed and listed on AMO.
 
-**Chrome:** [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/window-fullscreen-for-you/jghckcdnmagoohfbjplpfjbnbkpfcekl) — reviewed and listed. You can also load it unpacked (see below) or grab the `.zip` from [Releases](https://github.com/MashdorDev/window-fullscreen-for-youtube/releases/latest).
-
 ### Development install — Firefox
 
 1. Clone this repo
 2. Open `about:debugging` → "This Firefox" → "Load Temporary Add-on"
 3. Select `manifest.json` from the cloned folder
-
-### Development install — Chrome
-
-1. Clone this repo
-2. Open `chrome://extensions`, enable Developer mode
-3. Click "Load unpacked", select the cloned folder
 
 ## Documentation
 
@@ -101,7 +92,7 @@ This extension is free and will stay free. If it's useful to you, consider suppo
 - [GitHub Sponsors](https://github.com/sponsors/MashdorDev)
 - [Ko-fi](https://ko-fi.com/dorzairidev)
 
-If you like Window Fullscreen, try [ReadFollow](https://github.com/MashdorDev/readfollow) by the same developer: text to speech that highlights each word on the page as it reads, so you can follow along ([Chrome](https://chromewebstore.google.com/detail/pipjjjdajcbfjbnmpnhlfkmlopmbbgkk), [Firefox](https://addons.mozilla.org/firefox/addon/readfollow-text-to-speech-with/)).
+If you like Window Fullscreen, try [ReadFollow](https://github.com/MashdorDev/readfollow) by the same developer: text to speech that highlights each word on the page as it reads, so you can follow along ([Firefox](https://addons.mozilla.org/firefox/addon/readfollow-text-to-speech-with/)).
 
 Made by [Dor Zairi](https://dorzairi.com).
 

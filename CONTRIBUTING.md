@@ -31,9 +31,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push and PR:
 On a push to `main`, a **version bump in `manifest.json`** triggers the deploy chain:
 
 1. **Publish to Firefox (AMO)** — `web-ext sign --channel=listed`.
-2. **Publish to Chrome Web Store** — uploads the `.zip`; runs only after Firefox
-   succeeds, and skips gracefully if Chrome secrets are absent.
-3. **GitHub Release** — tags `v<version>` and attaches the signed unlisted `.xpi` and the
+2. **GitHub Release** — tags `v<version>` and attaches the signed unlisted `.xpi` and the
    `.zip`. Fires on Firefox success.
 
 Merges that don't change the version (docs, refactors) run lint + build only.
@@ -41,7 +39,6 @@ Merges that don't change the version (docs, refactors) run lint + build only.
 Secrets (Settings → Secrets and variables → Actions):
 
 - `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` — from <https://addons.mozilla.org/developers/addon/api/key/>
-- `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN` — Chrome Web Store API
 
 ## Build locally
 
@@ -69,5 +66,5 @@ You do **not** push tags manually. Open a PR that:
 - [ ] Adds a `CHANGELOG.md` entry
 - [ ] Passes `web-ext lint` + `web-ext build`
 
-Squash-merge it to `main`; CI deploys to Firefox → Chrome → GitHub Release and creates
-the `v<version>` tag automatically. Then verify the new version on the store listing(s).
+Squash-merge it to `main`; CI deploys to Firefox (AMO) and cuts a GitHub Release, creating
+the `v<version>` tag automatically. Then verify the new version on the AMO listing.

@@ -57,7 +57,7 @@ jobs:
           path: web-ext-artifacts/*.zip
           retention-days: 14
 
-  # Store deploys + GitHub Release run only when manifest.json's version
+  # Store deploy + GitHub Release run only when manifest.json's version
   # changes on a push to main (i.e. a version-bumping PR was merged).
   # Docs/refactor merges leave the version untouched and deploy nothing.
   detect-version:
@@ -121,48 +121,12 @@ jobs:
             --channel=listed \
             --amo-metadata="$RUNNER_TEMP/amo-metadata.json"
 
-  # Runs only after Firefox publishes successfully ("Firefox, and after that Chrome").
-  deploy-chrome:
-    name: Publish to Chrome Web Store
-    runs-on: ubuntu-latest
-    needs: [deploy-firefox, detect-version, build]
-    if: needs.detect-version.outputs.changed == 'true'
-    steps:
-      - name: Check Chrome Web Store credentials
-        id: check
-        env:
-          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-        run: |
-          if [ -z "$CWS_CLIENT_ID" ]; then
-            echo "::warning::Chrome Web Store secrets not set; skipping Chrome publish."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Download build artifact
-        if: steps.check.outputs.ready == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: extension-build-${{ github.sha }}
-          path: ./artifact
-      - name: Upload to Chrome Web Store
-        if: steps.check.outputs.ready == 'true'
-        uses: mnao305/chrome-extension-upload@fdfe79400af990f5145a319e834aee64907ccff4 # v6.0.0
-        with:
-          file-path: ./artifact/*.zip
-          glob: true
-          extension-id: ${{ secrets.CWS_EXTENSION_ID }}
-          client-id: ${{ secrets.CWS_CLIENT_ID }}
-          client-secret: ${{ secrets.CWS_CLIENT_SECRET }}
-          refresh-token: ${{ secrets.CWS_REFRESH_TOKEN }}
-
   # Once Firefox publishes, cut a GitHub Release tagged v<version> with the
-  # signed unlisted .xpi (for self-distribution) and the build .zip. Waits for
-  # the Chrome attempt to finish but does not require it to succeed.
+  # signed unlisted .xpi (for self-distribution) and the build .zip.
   release:
     name: GitHub Release
     runs-on: ubuntu-latest
-    needs: [deploy-firefox, deploy-chrome, detect-version, build]
+    needs: [deploy-firefox, detect-version, build]
     if: ${{ !cancelled() && needs.detect-version.outputs.changed == 'true' && needs.deploy-firefox.result == 'success' }}
     permissions:
       contents: write

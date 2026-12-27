@@ -44,36 +44,6 @@ The extension only runs on youtube.com and stores your settings in your browser'
 [github.com/MashdorDev/window-fullscreen-for-youtube](https://github.com/MashdorDev/window-fullscreen-for-youtube)
 ```
 
-## Chrome Web Store description
-
-Plain text only, no markup. The same content as AMO, with "about:addons" swapped for
-the Chrome wording.
-
-```text
-Window Fullscreen for YouTube gives YouTube a real windowed-fullscreen mode. The player fills your browser window without taking over your screen, which suits ultrawide monitors, dual-screen setups, or anyone who wants a bigger player and still wants the rest of the browser.
-
-FEATURES
-- A button in the player, next to YouTube's own fullscreen button. No toolbar popup, no floating widget.
-- Configurable hotkey (default Shift+F). Esc exits, and that can be turned off.
-- Auto-enter on new videos (optional)
-- Scrollable mode: keep the player large and still scroll down to the comments
-- Hover to reveal the top bar, so search is one mouse move away
-- Live chat side panel with a drag handle to resize it. Pin it to the right or let it scroll with the page.
-- Hide what you don't want: top bar, related videos, comments
-- Settings in YouTube's gear menu: the three most used toggles sit there, styled to match
-
-WHY FREE?
-The most popular windowed-fullscreen extension moved its main features behind a paywall. This one has all of them for free, and the source is public so you can check what it does.
-
-No paywall. No subscription. No nag prompts. MIT licensed.
-
-PRIVACY
-The extension only runs on youtube.com and stores your settings in your browser's sync storage. It has no analytics, no tracking, no ads and no data collection, and nothing is sold.
-
-SOURCE CODE AND BUG REPORTS
-https://github.com/MashdorDev/window-fullscreen-for-youtube
-```
-
 ## Categories
 
 - Primary: **Photos, Music & Videos**
@@ -114,13 +84,13 @@ For AMO requirements:
 
 ## Demo video
 
-`Assets/promo-video.mp4` (20 seconds, 1080p). It is on YouTube at https://youtu.be/KB5SML_8dKk, which is the link for the Chrome Web Store "Promo video" field. AMO has no video field, so the AMO description has a "Watch the 20-second demo on YouTube" link under its first paragraph, and the first AMO screenshot is the video poster padded to 1280x800, captioned with the link.
+`Assets/promo-video.mp4` (20 seconds, 1080p) is on YouTube at https://youtu.be/KB5SML_8dKk. AMO has no video field, so the AMO description has a "Watch the 20-second demo on YouTube" link under its first paragraph, and the first AMO screenshot is the video poster padded to 1280x800, captioned with the link.
 
 ## Privacy policy
 
 The canonical policy is the page at
 https://docs.dorzairi.com/docs/5a8eb82d-4734-4ca3-8a4c-7d19c06787ce/, which is the
-URL both store listings point at. It is edited there; there is no copy in this repo.
+URL the AMO listing points at. It is edited there; there is no copy in this repo.
 
 ## Submission checklist
 
