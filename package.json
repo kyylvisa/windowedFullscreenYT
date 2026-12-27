@@ -6,6 +6,9 @@
   "scripts": {
     "test": "node --test",
     "lint": "web-ext lint",
+    "lint:js": "npx --cache /tmp/npm-cache -y eslint@9.39.4 .",
+    "format": "npx --cache /tmp/npm-cache -y prettier@3.10.3 --write \"**/*.{js,cjs,mjs,css,html,json}\"",
+    "format:check": "npx --cache /tmp/npm-cache -y prettier@3.10.3 --check \"**/*.{js,cjs,mjs,css,html,json}\"",
     "build": "web-ext build --overwrite-dest",
     "start:firefox": "web-ext run",
     "capture": "node tools/capture.mjs"

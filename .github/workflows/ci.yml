@@ -31,6 +31,10 @@ jobs:
           node-version: '20'
       - name: web-ext lint
         run: npx --yes web-ext lint
+      - name: ESLint (JavaScript)
+        run: npx --cache /tmp/npm-cache -y eslint@9.39.4 .
+      - name: Prettier format check
+        run: npm run format:check
       # A version bump without its CHANGELOG section would reach the stores with no notes
       - name: CHANGELOG has a section for this version
         run: node tools/release-notes.mjs "$(node -p "require('./manifest.json').version")" > /dev/null
