@@ -1,4 +1,4 @@
-// Background event page (Firefox) / service worker (Chrome).
+// Background event page for Firefox.
 //
 // It exists for one reason: runtime.onInstalled, the only place an install
 // can be noticed, fires here. That is how the welcome tab opens on first
