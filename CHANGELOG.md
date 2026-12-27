@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **All telemetry.** The opt-in breakage reports are gone: the extension no longer collects or
-  transmits any user, page, video, or diagnostic data, and the manifest declares no data
+- **All telemetry.** The opt-in breakage reports are gone, including the report-only health
+  check that ran 15 seconds after each watch-page navigation: the extension no longer collects
+  or transmits any user, page, video, or diagnostic data, and the manifest declares no data
   collection. A Firefox profile that previously granted the `technicalAndInteraction`
   data-collection permission may keep that inert grant in `about:addons` until it is revoked
   there; nothing in the extension can use it.
@@ -21,6 +22,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   manifest background service worker, Chrome store links, and Chrome-only screenshot capture
   tooling are removed, and CI no longer publishes to the Chrome Web Store. The existing Chrome
   Web Store listing and Chrome publishing credentials must be cleaned up outside this repo.
+- **The developer credit and the Support development section.** The welcome page no longer
+  ends with "Free and open source. Made by Dor Zairi", and the settings page no longer has
+  a Support development section at the bottom: the GitHub Sponsors, Ko-fi and source links,
+  the ReadFollow card, and its "Made by" line are all gone.
+
+### Changed
+
+- **This fork has its own identity.** The extension is renamed to "YouTube Windowed
+  Fullscreen" and bumped to version 0.6.0, its homepage points at
+  kyylvisa/windowedFullscreenYT, the Firefox add-on id is now
+  `youtube-windowed-fullscreen@ylvisaker.org`, and the minimum Firefox version is 160,
+  so this fork does not collide with upstream. The new add-on id means Firefox treats it
+  as a separate add-on from upstream's.
+- **Lint and format checks in CI.** ESLint (`lint:js`) and Prettier (`format` and
+  `format:check`) are now configured and run in CI, and the codebase, Markdown and
+  workflow files have been reformatted with Prettier.
 
 ## [0.5.5] - 2026-12-24
 
