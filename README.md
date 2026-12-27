@@ -9,29 +9,6 @@ A free, open-source Firefox extension that gives YouTube a real windowed-fullscr
 
 Built for ultrawide and dual-monitor users who lose real estate to YouTube's letterboxing in native fullscreen, and for anyone who wants a bigger player while keeping the browser chrome accessible.
 
-## Showcase
-
-<p align="center">
-  <a href="Assets/promo-video.mp4"><img src="Assets/promo-video-poster.jpg" alt="Watch the 20-second demo: the YouTube player filling the browser window while tabs, address bar and taskbar stay visible" width="100%"></a>
-</p>
-
-<p align="center"><em>Watch the 20-second demo (click the image).</em></p>
-
-<p align="center">
-  <img src="Assets/Firefox/fullwindowed.jpg" alt="Windowed fullscreen — the video fills the entire browser window while the tabs and address bar stay visible" width="100%">
-</p>
-
-<p align="center"><em>Windowed fullscreen: the player fills the whole browser window — no OS-level fullscreen, so your tabs, address bar, and taskbar stay put.</em></p>
-
-|                                                                                                                             |                                                                                                                             |
-| :-------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------: |
-| <img src="Assets/Firefox/controls.jpg" alt="Native windowed-fullscreen button in YouTube's player control bar" width="420"> |             <img src="Assets/Firefox/Settings.png" alt="Toggles added inside YouTube's gear menu" width="420">              |
-|                  **Native player button** — added right into YouTube's control bar, not a floating widget.                  |                     **Gear-menu toggles** — the common options live inside YouTube's own settings menu.                     |
-|    <img src="Assets/Firefox/StickyChat.jpg" alt="Live chat pinned to the right edge in windowed fullscreen" width="420">    | <img src="Assets/Firefox/ScrollableChat.png" alt="Scrollable mode keeps comments and related videos reachable" width="420"> |
-|                    **Sticky chat** — live chat pinned to the right edge, with a draggable resize handle.                    |                          **Scrollable mode** — keep the player large and scroll down to comments.                           |
-|        <img src="Assets/Firefox/Search.jpg" alt="Hover to reveal YouTube's search bar at the top edge" width="420">         |                <img src="Assets/Firefox/extension.png" alt="The extension's full options page" width="420">                 |
-|                           **Hover-to-reveal masthead** — the search bar fades in at the top edge.                           |                           **Options page** — configurable hotkey and granular show/hide controls.                           |
-
 ## Features
 
 - **Native player button** in YouTube's own control bar — not a toolbar popup, not a floating widget
