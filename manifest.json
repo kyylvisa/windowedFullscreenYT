@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Window Fullscreen for YouTube",
-  "version": "0.5.5",
-  "homepage_url": "https://github.com/MashdorDev/window-fullscreen-for-youtube",
-  "description": "Watch YouTube in true windowed fullscreen: fill your browser window without going OS-level fullscreen. Free and open source.",
+  "name": "YouTube Windowed Fullscreen",
+  "version": "0.6.0",
+  "homepage_url": "https://github.com/kyylvisa/windowedFullscreenYT",
+  "description": "Watch YouTube in true windowed fullscreen: fill your browser window without going OS-level fullscreen. Free and open source with telemtry and chrome support removed.",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -15,7 +15,7 @@
       "32": "icons/icon-32.png"
     },
     "default_popup": "options.html",
-    "default_title": "Window Fullscreen for YouTube"
+    "default_title": "YouTube Windowed Fullscreen"
   },
   "permissions": ["storage"],
   "host_permissions": ["*://www.youtube.com/*"],
@@ -36,8 +36,8 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "window-fullscreen-for-youtube@dorzairi.dev",
-      "strict_min_version": "142.0",
+      "id": "youtube-windowed-fullscreen@ylvisaker.org",
+      "strict_min_version": "160.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
