@@ -9,8 +9,9 @@
 //     > yt-theater-mode-button > button
 // Clicking it toggles the same `theater` attribute on the watch container.
 // Issue 848 was this: no .ytp-size-button, so theater mode never engaged.
-const WFS_THEATER_BUTTON = '.ytp-size-button, .ytp-injected-control-theater_mode_button button';
+const WFS_THEATER_BUTTON =
+  ".ytp-size-button, .ytp-injected-control-theater_mode_button button";
 
-if (typeof module !== 'undefined' && module.exports) {
+if (typeof module !== "undefined" && module.exports) {
   module.exports = { WFS_THEATER_BUTTON };
 }

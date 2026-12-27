@@ -1,48 +1,48 @@
 (() => {
-  'use strict';
+  "use strict";
 
-  const BUTTON_ID = 'wfs-button';
-  const CHAT_BUTTON_ID = 'wfs-chat-button';
-  const RESIZE_HANDLE_ID = 'wfs-chat-resize';
-  const OVERLAY_ID = 'wfs-overlay';
-  const ACTIVE_CLASS = 'wfs-active';
-  const MORPH_CLASS = 'wfs-morphing';
-  const SCROLLABLE_CLASS = 'wfs-scrollable';
-  const CHAT_VISIBLE_CLASS = 'wfs-chat-visible';
-  const STICKY_CHAT_CLASS = 'wfs-sticky-chat';
-  const HIDE_MASTHEAD_CLASS = 'wfs-hide-masthead';
-  const HIDE_SIDEBAR_CLASS = 'wfs-hide-sidebar';
-  const HIDE_COMMENTS_CLASS = 'wfs-hide-comments';
-  const MENU_ITEM_CLASS = 'wfs-menuitem';
-  const MENU_ROW_CLASS = 'wfs-menurow';
-  const PANEL_CLASS = 'wfs-panel';
-  const PANEL_TITLE = 'Window fullscreen';
+  const BUTTON_ID = "wfs-button";
+  const CHAT_BUTTON_ID = "wfs-chat-button";
+  const RESIZE_HANDLE_ID = "wfs-chat-resize";
+  const OVERLAY_ID = "wfs-overlay";
+  const ACTIVE_CLASS = "wfs-active";
+  const MORPH_CLASS = "wfs-morphing";
+  const SCROLLABLE_CLASS = "wfs-scrollable";
+  const CHAT_VISIBLE_CLASS = "wfs-chat-visible";
+  const STICKY_CHAT_CLASS = "wfs-sticky-chat";
+  const HIDE_MASTHEAD_CLASS = "wfs-hide-masthead";
+  const HIDE_SIDEBAR_CLASS = "wfs-hide-sidebar";
+  const HIDE_COMMENTS_CLASS = "wfs-hide-comments";
+  const MENU_ITEM_CLASS = "wfs-menuitem";
+  const MENU_ROW_CLASS = "wfs-menurow";
+  const PANEL_CLASS = "wfs-panel";
+  const PANEL_TITLE = "Window fullscreen";
   const MIN_CHAT_WIDTH = 280;
-  const LOG = (...a) => console.log('[WFS]', ...a);
+  const LOG = (...a) => console.log("[WFS]", ...a);
 
   // Every YouTube selector the extension leans on, in one place.
   const SEL = {
-    rightControls: '.ytp-right-controls',
-    fullscreenButton: '.ytp-fullscreen-button',
+    rightControls: ".ytp-right-controls",
+    fullscreenButton: ".ytp-fullscreen-button",
     // Or the control YouTube swaps in for it; see controls.js.
     sizeButton: WFS_THEATER_BUTTON,
-    settingsPanel: '.ytp-settings-menu .ytp-panel',
-    chromeBottom: '.ytp-chrome-bottom',
-    player: '#movie_player',
+    settingsPanel: ".ytp-settings-menu .ytp-panel",
+    chromeBottom: ".ytp-chrome-bottom",
+    player: "#movie_player",
     // No bare `#player` fallback: on a fresh load YouTube mounts the player in
     // a skeleton `div#player` straight under <body> for the first few seconds,
     // and that div never gets a `theater` attribute.
-    watchContainer: 'ytd-watch-flexy, ytd-watch-grid, ytd-watch',
+    watchContainer: "ytd-watch-flexy, ytd-watch-grid, ytd-watch",
     // That skeleton, while the player still sits in it. YouTube moves the
     // player into the watch container and drops the skeleton once the page
     // app has rendered, which a throttled background tab can put off for a
     // minute or more.
-    skeletonPlayer: 'body > #player',
-    video: 'video.html5-main-video',
+    skeletonPlayer: "body > #player",
+    video: "video.html5-main-video",
   };
 
   const DEFAULTS = {
-    hotkey: 'Shift+F',
+    hotkey: "Shift+F",
     autoToggle: false,
     scrollableMode: false,
     stickyChat: true,
@@ -57,12 +57,14 @@
 
   let settings = { ...DEFAULTS };
 
-  const ICON_SVG = '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" fill-rule="evenodd" d="M 3,4 L 21,4 L 21,20 L 3,20 Z M 5,6 L 5,18 L 19,18 L 19,6 Z"/><rect class="ytp-svg-fill" fill="#fff" x="7" y="8" width="10" height="8"/></svg>';
+  const ICON_SVG =
+    '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" fill-rule="evenodd" d="M 3,4 L 21,4 L 21,20 L 3,20 Z M 5,6 L 5,18 L 19,18 L 19,6 Z"/><rect class="ytp-svg-fill" fill="#fff" x="7" y="8" width="10" height="8"/></svg>';
 
-  const CHAT_ICON_SVG = '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" d="M 3,5 L 21,5 L 21,17 L 13,17 L 9,21 L 9,17 L 3,17 Z"/></svg>';
+  const CHAT_ICON_SVG =
+    '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" d="M 3,5 L 21,5 L 21,17 L 13,17 L 9,21 L 9,17 L 3,17 Z"/></svg>';
 
   function parseSvg(str) {
-    const doc = new DOMParser().parseFromString(str, 'text/html');
+    const doc = new DOMParser().parseFromString(str, "text/html");
     return document.importNode(doc.body.firstElementChild, true);
   }
 
@@ -73,9 +75,12 @@
     html.classList.toggle(HIDE_MASTHEAD_CLASS, settings.hideMasthead);
     html.classList.toggle(HIDE_SIDEBAR_CLASS, settings.hideSidebar);
     html.classList.toggle(HIDE_COMMENTS_CLASS, settings.hideComments);
-    html.style.setProperty('--wfs-chat-width', (settings.chatWidth || 400) + 'px');
+    html.style.setProperty(
+      "--wfs-chat-width",
+      (settings.chatWidth || 400) + "px",
+    );
     const btn = document.getElementById(BUTTON_ID);
-    if (btn) btn.title = 'Window Fullscreen (' + settings.hotkey + ')';
+    if (btn) btn.title = "Window Fullscreen (" + settings.hotkey + ")";
     syncMenuItemStates();
     updateChatVisibilityClass();
     applyNonStickyChatLayout();
@@ -88,7 +93,7 @@
 
   function isInTheaterMode() {
     const c = getWatchContainer();
-    return c ? c.hasAttribute('theater') : false;
+    return c ? c.hasAttribute("theater") : false;
   }
 
   function clickTheaterButton() {
@@ -113,7 +118,12 @@
   let theaterAttempt = 0;
   const THEATER_RETRY_MS = 300;
   const THEATER_SKELETON_WAITS = 200;
-  function ensureTheaterMode(retries = 15, clicked = false, attempt = theaterAttempt, skeletonWaits = 0) {
+  function ensureTheaterMode(
+    retries = 15,
+    clicked = false,
+    attempt = theaterAttempt,
+    skeletonWaits = 0,
+  ) {
     if (attempt !== theaterAttempt || isInTheaterMode()) return;
     const btn = getWatchContainer() && document.querySelector(SEL.sizeButton);
     if (btn && btn.closest(SEL.skeletonPlayer)) {
@@ -121,7 +131,10 @@
         return;
       }
       const waited = skeletonWaits + (document.hidden ? 0 : 1);
-      setTimeout(() => ensureTheaterMode(retries, clicked, attempt, waited), THEATER_RETRY_MS);
+      setTimeout(
+        () => ensureTheaterMode(retries, clicked, attempt, waited),
+        THEATER_RETRY_MS,
+      );
       return;
     }
     if (retries <= 0) {
@@ -130,12 +143,21 @@
       }
       // The size button is still there but clicking it no longer produces
       // theater mode, which breaks the whole feature just as thoroughly.
-      LOG('health check failed: theaterModeFailed');
+      LOG("health check failed: theaterModeFailed");
       return;
     }
     const usable = !!btn && btn.getBoundingClientRect().width > 0;
     if (usable) btn.click();
-    setTimeout(() => ensureTheaterMode(retries - 1, clicked || usable, attempt, skeletonWaits), THEATER_RETRY_MS);
+    setTimeout(
+      () =>
+        ensureTheaterMode(
+          retries - 1,
+          clicked || usable,
+          attempt,
+          skeletonWaits,
+        ),
+      THEATER_RETRY_MS,
+    );
   }
 
   function loadSettings() {
@@ -147,7 +169,7 @@
           resolve();
         });
       } catch (e) {
-        LOG('storage unavailable, using defaults', e);
+        LOG("storage unavailable, using defaults", e);
         applySettings();
         resolve();
       }
@@ -159,7 +181,7 @@
     try {
       chrome.storage.sync.set({ [key]: value });
     } catch (e) {
-      LOG('storage save failed', e);
+      LOG("storage save failed", e);
     }
     applySettings();
   }
@@ -176,12 +198,15 @@
       if (touched) applySettings();
     });
   } catch (e) {
-    LOG('storage listener failed', e);
+    LOG("storage listener failed", e);
   }
 
   function parseHotkey(str) {
     if (!str) return null;
-    const parts = str.split('+').map((s) => s.trim()).filter(Boolean);
+    const parts = str
+      .split("+")
+      .map((s) => s.trim())
+      .filter(Boolean);
     const keyRaw = parts.pop();
     if (!keyRaw) return null;
     return {
@@ -199,7 +224,8 @@
     return (
       // Either form: a hotkey recorded before #35 may hold the layout's own
       // character (Shift+А, or Alt+Ƒ from Option on a Mac).
-      (e.key.toLowerCase() === h.key || wfsEventKey(e).toLowerCase() === h.key) &&
+      (e.key.toLowerCase() === h.key ||
+        wfsEventKey(e).toLowerCase() === h.key) &&
       e.shiftKey === h.shift &&
       e.ctrlKey === h.ctrl &&
       e.altKey === h.alt &&
@@ -221,8 +247,11 @@
     // off YouTube's debounced page relayout about 180ms later, in the middle
     // of the animation, which is a 150-250ms stall you can see.
     if (document.documentElement.classList.contains(MORPH_CLASS)) return;
-    window.dispatchEvent(new Event('resize'));
-    settleTimer = setTimeout(() => window.dispatchEvent(new Event('resize')), LAYOUT_SETTLE_MS);
+    window.dispatchEvent(new Event("resize"));
+    settleTimer = setTimeout(
+      () => window.dispatchEvent(new Event("resize")),
+      LAYOUT_SETTLE_MS,
+    );
   }
 
   function isActive() {
@@ -251,10 +280,10 @@
 
   function canMorph() {
     return (
-      typeof document.startViewTransition === 'function' &&
+      typeof document.startViewTransition === "function" &&
       !document.hidden &&
       isWatchPage() &&
-      !matchMedia('(prefers-reduced-motion: reduce)').matches
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
     );
   }
 
@@ -273,7 +302,10 @@
       if (isInTheaterMode() === want) done();
     });
     const timer = setTimeout(done, MORPH_THEATER_WAIT_MS);
-    observer.observe(container, { attributes: true, attributeFilter: ['theater'] });
+    observer.observe(container, {
+      attributes: true,
+      attributeFilter: ["theater"],
+    });
   }
 
   // `morph` is false when YouTube is already mid-transition and we are inside
@@ -311,7 +343,11 @@
     const root = document.documentElement;
     root.classList.add(MORPH_CLASS);
     const container = getWatchContainer();
-    if (clickTheater && container && container.hasAttribute('view-transition-enabled')) {
+    if (
+      clickTheater &&
+      container &&
+      container.hasAttribute("view-transition-enabled")
+    ) {
       whenTheater(on, apply);
       click();
       setTimeout(() => root.classList.remove(MORPH_CLASS), MORPH_RIDE_MS);
@@ -340,17 +376,17 @@
   }
 
   function isAdPlaying() {
-    return document.querySelector('.ad-showing') !== null;
+    return document.querySelector(".ad-showing") !== null;
   }
 
   function createButton() {
-    const btn = document.createElement('button');
+    const btn = document.createElement("button");
     btn.id = BUTTON_ID;
-    btn.className = 'ytp-button wfs-button';
-    btn.title = 'Window Fullscreen (' + settings.hotkey + ')';
-    btn.setAttribute('aria-label', 'Window Fullscreen');
+    btn.className = "ytp-button wfs-button";
+    btn.title = "Window Fullscreen (" + settings.hotkey + ")";
+    btn.setAttribute("aria-label", "Window Fullscreen");
     btn.appendChild(parseSvg(ICON_SVG));
-    btn.addEventListener('click', toggle);
+    btn.addEventListener("click", toggle);
     return btn;
   }
 
@@ -365,7 +401,7 @@
   // bar is also hidden on the ended slate and on whatever slate comes next.
   function isControlBarHidden() {
     const bar = document.querySelector(SEL.chromeBottom);
-    return !!bar && getComputedStyle(bar).display === 'none';
+    return !!bar && getComputedStyle(bar).display === "none";
   }
 
   function controlHost() {
@@ -374,7 +410,7 @@
       if (!player) return null;
       let overlay = document.getElementById(OVERLAY_ID);
       if (!overlay) {
-        overlay = document.createElement('div');
+        overlay = document.createElement("div");
         overlay.id = OVERLAY_ID;
       }
       if (overlay.parentNode !== player) player.appendChild(overlay);
@@ -405,7 +441,10 @@
   }
 
   function getChatElement() {
-    return document.querySelector('ytd-live-chat-frame#chat') || document.querySelector('#chat');
+    return (
+      document.querySelector("ytd-live-chat-frame#chat") ||
+      document.querySelector("#chat")
+    );
   }
 
   function isChatAvailable() {
@@ -416,27 +455,27 @@
     const chat = getChatElement();
     if (!chat) return;
     const nativeBtn =
-      chat.querySelector('#show-hide-button button') ||
+      chat.querySelector("#show-hide-button button") ||
       chat.querySelector('#show-hide-button [role="button"]') ||
-      chat.querySelector('ytd-toggle-button-renderer button') ||
+      chat.querySelector("ytd-toggle-button-renderer button") ||
       chat.querySelector('button[aria-label*="chat" i]');
     if (nativeBtn) {
       nativeBtn.click();
-    } else if (chat.hasAttribute('collapsed')) {
-      chat.removeAttribute('collapsed');
+    } else if (chat.hasAttribute("collapsed")) {
+      chat.removeAttribute("collapsed");
     } else {
-      chat.setAttribute('collapsed', '');
+      chat.setAttribute("collapsed", "");
     }
   }
 
   function createChatButton() {
-    const btn = document.createElement('button');
+    const btn = document.createElement("button");
     btn.id = CHAT_BUTTON_ID;
-    btn.className = 'ytp-button wfs-button';
-    btn.title = 'Toggle chat';
-    btn.setAttribute('aria-label', 'Toggle chat');
+    btn.className = "ytp-button wfs-button";
+    btn.title = "Toggle chat";
+    btn.setAttribute("aria-label", "Toggle chat");
     btn.appendChild(parseSvg(CHAT_ICON_SVG));
-    btn.addEventListener('click', toggleChat);
+    btn.addEventListener("click", toggleChat);
     return btn;
   }
 
@@ -449,18 +488,18 @@
     if (isAdPlaying()) return;
     if (!host) return;
     if (existing && host.contains(existing)) return;
-    placeControl(host, existing || createChatButton(), '#' + BUTTON_ID);
+    placeControl(host, existing || createChatButton(), "#" + BUTTON_ID);
   }
 
   function isChatVisible() {
     if (!isActive()) return false;
     const chat = getChatElement();
-    if (!chat || chat.hasAttribute('collapsed')) return false;
+    if (!chat || chat.hasAttribute("collapsed")) return false;
     // Closing chat sets `collapsed` on most layouts but not all of them (chat
     // replay on a finished stream just hides the frame), and nothing in
     // content.css touches `display` on the frame, so this cannot latch on our
     // own styles the way a width or height check would.
-    return getComputedStyle(chat).display !== 'none';
+    return getComputedStyle(chat).display !== "none";
   }
 
   let chatWasVisible = null;
@@ -479,24 +518,30 @@
   // YouTube's player menus stay in the DOM and hide with display, so presence
   // alone says nothing about whether one is open.
   function isShown(el) {
-    return getComputedStyle(el).display !== 'none' && el.offsetParent !== null;
+    return getComputedStyle(el).display !== "none" && el.offsetParent !== null;
   }
 
   let popupObserver = null;
   function watchPopupState() {
-    const popup = document.querySelector('.ytp-settings-menu, .ytp-popup');
+    const popup = document.querySelector(".ytp-settings-menu, .ytp-popup");
     if (!popup) return;
     if (popupObserver && popupObserver._target === popup) return;
     if (popupObserver) popupObserver.disconnect();
     const update = () => {
       const open = isShown(popup);
-      document.documentElement.classList.toggle('wfs-menu-open', open && isActive());
+      document.documentElement.classList.toggle(
+        "wfs-menu-open",
+        open && isActive(),
+      );
       // Reopening the gear should land on YouTube's menu, not wherever we left off.
       if (!open && !adjustingPopup) closePanel();
     };
     popupObserver = new MutationObserver(update);
     popupObserver._target = popup;
-    popupObserver.observe(popup, { attributes: true, attributeFilter: ['style', 'class'] });
+    popupObserver.observe(popup, {
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
     update();
   }
 
@@ -517,7 +562,10 @@
     if (playerStateObserver) playerStateObserver.disconnect();
     playerStateObserver = new MutationObserver(scheduleWork);
     playerStateObserver._target = player;
-    playerStateObserver.observe(player, { attributes: true, attributeFilter: ['class'] });
+    playerStateObserver.observe(player, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
   }
 
   let theaterObserver = null;
@@ -536,12 +584,19 @@
     // already waiting on that flip. Anything else is the person (or YouTube)
     // leaving theater, and YouTube is mid-transition for it right now.
     theaterObserver = new MutationObserver(() => {
-      if (isActive() && !isInTheaterMode() && !document.documentElement.classList.contains(MORPH_CLASS)) {
+      if (
+        isActive() &&
+        !isInTheaterMode() &&
+        !document.documentElement.classList.contains(MORPH_CLASS)
+      ) {
         setActive(false, false);
       }
     });
     theaterObserver._target = container;
-    theaterObserver.observe(container, { attributes: true, attributeFilter: ['theater'] });
+    theaterObserver.observe(container, {
+      attributes: true,
+      attributeFilter: ["theater"],
+    });
   }
 
   let chatAttrObserver = null;
@@ -560,26 +615,26 @@
     chatAttrObserver._target = chat;
     chatAttrObserver.observe(chat, {
       attributes: true,
-      attributeFilter: ['collapsed', 'hide-chat-frame', 'hidden', 'style'],
+      attributeFilter: ["collapsed", "hide-chat-frame", "hidden", "style"],
     });
     updateChatVisibilityClass();
   }
 
   function injectResizeHandle() {
     if (document.getElementById(RESIZE_HANDLE_ID)) return;
-    const handle = document.createElement('div');
+    const handle = document.createElement("div");
     handle.id = RESIZE_HANDLE_ID;
 
     let dragging = false;
     let startX = 0;
     let startWidth = 0;
 
-    handle.addEventListener('pointerdown', (e) => {
+    handle.addEventListener("pointerdown", (e) => {
       dragging = true;
       startX = e.clientX;
       startWidth = settings.chatWidth || 400;
       handle.setPointerCapture(e.pointerId);
-      document.body.style.userSelect = 'none';
+      document.body.style.userSelect = "none";
       e.preventDefault();
     });
 
@@ -593,29 +648,38 @@
       });
     }
 
-    handle.addEventListener('pointermove', (e) => {
+    handle.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       const dx = startX - e.clientX;
       let next = startWidth + dx;
       const max = Math.floor(window.innerWidth * 0.7);
       if (next < MIN_CHAT_WIDTH) next = MIN_CHAT_WIDTH;
       if (next > max) next = max;
-      document.documentElement.style.setProperty('--wfs-chat-width', next + 'px');
+      document.documentElement.style.setProperty(
+        "--wfs-chat-width",
+        next + "px",
+      );
       scheduleResize();
     });
 
     const finishDrag = (e) => {
       if (!dragging) return;
       dragging = false;
-      try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
-      document.body.style.userSelect = '';
-      const cs = getComputedStyle(document.documentElement).getPropertyValue('--wfs-chat-width');
+      try {
+        handle.releasePointerCapture(e.pointerId);
+      } catch {
+        // Capture may already be released; nothing to clean up.
+      }
+      document.body.style.userSelect = "";
+      const cs = getComputedStyle(document.documentElement).getPropertyValue(
+        "--wfs-chat-width",
+      );
       const px = parseInt(cs, 10);
-      if (px && px !== settings.chatWidth) saveSetting('chatWidth', px);
+      if (px && px !== settings.chatWidth) saveSetting("chatWidth", px);
       notifyResize();
     };
-    handle.addEventListener('pointerup', finishDrag);
-    handle.addEventListener('pointercancel', finishDrag);
+    handle.addEventListener("pointerup", finishDrag);
+    handle.addEventListener("pointercancel", finishDrag);
 
     document.body.appendChild(handle);
   }
@@ -627,43 +691,43 @@
   // names live in the options page.
   const MENU_ITEMS = [
     {
-      label: 'Auto windowed',
-      key: 'autoToggle',
+      label: "Auto windowed",
+      key: "autoToggle",
       icon: '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" fill-rule="evenodd" d="M 4,5 L 20,5 L 20,19 L 4,19 Z M 6,7 L 6,17 L 18,17 L 18,7 Z"/><path class="ytp-svg-fill" fill="#fff" d="M 10,9 L 15,12 L 10,15 Z"/></svg>',
     },
     {
-      label: 'Scrollable mode',
-      key: 'scrollableMode',
+      label: "Scrollable mode",
+      key: "scrollableMode",
       icon: '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path class="ytp-svg-fill" fill="#fff" d="M 12,3 L 7,8 L 17,8 Z M 7,11 L 17,11 L 17,13 L 7,13 Z M 12,21 L 7,16 L 17,16 Z"/></svg>',
     },
     {
-      label: 'Sticky chat',
-      key: 'stickyChat',
+      label: "Sticky chat",
+      key: "stickyChat",
       icon: '<svg fill="none" height="24" viewBox="0 0 24 24" width="24"><circle class="ytp-svg-fill" fill="#fff" cx="12" cy="7" r="3.5"/><path class="ytp-svg-fill" fill="#fff" d="M 11,10.5 L 13,10.5 L 13,17 L 12,21 L 11,17 Z"/></svg>',
     },
   ];
 
   function createMenuItem(label, key, iconSvg) {
-    const div = document.createElement('div');
-    div.className = 'ytp-menuitem ' + MENU_ITEM_CLASS;
-    div.setAttribute('role', 'menuitemcheckbox');
-    div.setAttribute('aria-checked', settings[key] ? 'true' : 'false');
+    const div = document.createElement("div");
+    div.className = "ytp-menuitem " + MENU_ITEM_CLASS;
+    div.setAttribute("role", "menuitemcheckbox");
+    div.setAttribute("aria-checked", settings[key] ? "true" : "false");
     div.tabIndex = 0;
     div.dataset.wfsKey = key;
 
-    const iconEl = document.createElement('div');
-    iconEl.className = 'ytp-menuitem-icon';
+    const iconEl = document.createElement("div");
+    iconEl.className = "ytp-menuitem-icon";
     if (iconSvg) iconEl.appendChild(parseSvg(iconSvg));
 
-    const labelEl = document.createElement('div');
-    labelEl.className = 'ytp-menuitem-label';
+    const labelEl = document.createElement("div");
+    labelEl.className = "ytp-menuitem-label";
     labelEl.textContent = label;
 
-    const contentEl = document.createElement('div');
-    contentEl.className = 'ytp-menuitem-content';
+    const contentEl = document.createElement("div");
+    contentEl.className = "ytp-menuitem-content";
 
-    const toggleEl = document.createElement('div');
-    toggleEl.className = 'ytp-menuitem-toggle-checkbox';
+    const toggleEl = document.createElement("div");
+    toggleEl.className = "ytp-menuitem-toggle-checkbox";
 
     contentEl.appendChild(toggleEl);
     div.appendChild(iconEl);
@@ -674,9 +738,9 @@
       e.stopPropagation();
       saveSetting(key, !settings[key]);
     };
-    div.addEventListener('click', handler);
-    div.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') handler(e);
+    div.addEventListener("click", handler);
+    div.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") handler(e);
     });
 
     return div;
@@ -690,8 +754,8 @@
   // is what keeps this from finding itself.
   function getSettingsPanelMenu() {
     for (const panel of document.querySelectorAll(SEL.settingsPanel)) {
-      if (panel.querySelector('.ytp-panel-header')) continue;
-      const menu = panel.querySelector('.ytp-panel-menu');
+      if (panel.querySelector(".ytp-panel-header")) continue;
+      const menu = panel.querySelector(".ytp-panel-menu");
       if (menu) return menu;
     }
     return null;
@@ -701,24 +765,24 @@
   // height of the top level and forced a scrollbar, and the widest of them set
   // the width of the whole menu including every submenu opened from it.
   function createMenuRow() {
-    const row = document.createElement('div');
-    row.className = 'ytp-menuitem ' + MENU_ROW_CLASS;
-    row.setAttribute('role', 'menuitem');
-    row.setAttribute('aria-haspopup', 'true');
+    const row = document.createElement("div");
+    row.className = "ytp-menuitem " + MENU_ROW_CLASS;
+    row.setAttribute("role", "menuitem");
+    row.setAttribute("aria-haspopup", "true");
     row.tabIndex = 0;
 
-    const icon = document.createElement('div');
-    icon.className = 'ytp-menuitem-icon';
+    const icon = document.createElement("div");
+    icon.className = "ytp-menuitem-icon";
     icon.appendChild(parseSvg(ICON_SVG));
 
-    const label = document.createElement('div');
-    label.className = 'ytp-menuitem-label';
+    const label = document.createElement("div");
+    label.className = "ytp-menuitem-label";
     label.textContent = PANEL_TITLE;
 
     // YouTube draws the chevron from aria-haspopup; the value slot stays empty
     // because no single one of three toggles is "the" value of this row.
-    const content = document.createElement('div');
-    content.className = 'ytp-menuitem-content';
+    const content = document.createElement("div");
+    content.className = "ytp-menuitem-content";
 
     row.append(icon, label, content);
 
@@ -726,9 +790,9 @@
       e.stopPropagation();
       openPanel();
     };
-    row.addEventListener('click', open);
-    row.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         open(e);
       }
@@ -737,36 +801,36 @@
   }
 
   function createPanel() {
-    const panel = document.createElement('div');
-    panel.className = 'ytp-panel ' + PANEL_CLASS;
+    const panel = document.createElement("div");
+    panel.className = "ytp-panel " + PANEL_CLASS;
 
-    const header = document.createElement('div');
-    header.className = 'ytp-panel-header';
-    const backWrap = document.createElement('div');
-    backWrap.className = 'ytp-panel-back-button-container';
-    const back = document.createElement('button');
-    back.className = 'ytp-button ytp-panel-back-button';
-    back.setAttribute('aria-label', 'Back to previous menu');
-    back.addEventListener('click', (e) => {
+    const header = document.createElement("div");
+    header.className = "ytp-panel-header";
+    const backWrap = document.createElement("div");
+    backWrap.className = "ytp-panel-back-button-container";
+    const back = document.createElement("button");
+    back.className = "ytp-button ytp-panel-back-button";
+    back.setAttribute("aria-label", "Back to previous menu");
+    back.addEventListener("click", (e) => {
       e.stopPropagation();
       closePanel();
     });
     backWrap.appendChild(back);
-    const title = document.createElement('span');
-    title.className = 'ytp-panel-title';
-    title.setAttribute('role', 'heading');
-    title.setAttribute('aria-level', '2');
+    const title = document.createElement("span");
+    title.className = "ytp-panel-title";
+    title.setAttribute("role", "heading");
+    title.setAttribute("aria-level", "2");
     title.textContent = PANEL_TITLE;
     header.append(backWrap, title);
 
-    const menu = document.createElement('div');
-    menu.className = 'ytp-panel-menu';
+    const menu = document.createElement("div");
+    menu.className = "ytp-panel-menu";
     for (const cfg of MENU_ITEMS) {
       menu.appendChild(createMenuItem(cfg.label, cfg.key, cfg.icon));
     }
 
     panel.append(header, menu);
-    panel.style.display = 'none';
+    panel.style.display = "none";
     return panel;
   }
 
@@ -786,43 +850,50 @@
   // makes the panel report what it actually needs; the labels have to be
   // measured directly, the way YouTube measures its own.
   function requiredPanelWidth(panel) {
-    const rows = panel.querySelectorAll('.' + MENU_ITEM_CLASS);
+    const rows = panel.querySelectorAll("." + MENU_ITEM_CLASS);
     if (!rows.length) return 0;
 
-    const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;top:-9999px;';
+    const probe = document.createElement("span");
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;white-space:nowrap;top:-9999px;";
     document.body.appendChild(probe);
 
     let widestLabel = 0;
     let chrome = 0;
     for (const row of rows) {
-      const label = row.querySelector('.ytp-menuitem-label');
+      const label = row.querySelector(".ytp-menuitem-label");
       if (!label) continue;
       probe.style.font = getComputedStyle(label).font;
       probe.textContent = label.textContent;
       widestLabel = Math.max(widestLabel, probe.getBoundingClientRect().width);
       // Everything in the row that is not the label: icon and toggle columns.
-      chrome = Math.max(chrome, row.getBoundingClientRect().width - label.getBoundingClientRect().width);
+      chrome = Math.max(
+        chrome,
+        row.getBoundingClientRect().width - label.getBoundingClientRect().width,
+      );
     }
     probe.remove();
 
     const rowWidth = rows[0].getBoundingClientRect().width;
-    const panelPadding = Math.max(0, panel.getBoundingClientRect().width - rowWidth);
+    const panelPadding = Math.max(
+      0,
+      panel.getBoundingClientRect().width - rowWidth,
+    );
     return Math.ceil(widestLabel + chrome + panelPadding);
   }
 
   function getPopup() {
-    return document.querySelector('.ytp-settings-menu');
+    return document.querySelector(".ytp-settings-menu");
   }
 
   function openPanel() {
     const popup = getPopup();
     const topMenu = getSettingsPanelMenu();
-    const topPanel = topMenu && topMenu.closest('.ytp-panel');
-    const content = popup && popup.querySelector('.ytp-popup-content');
+    const topPanel = topMenu && topMenu.closest(".ytp-panel");
+    const content = popup && popup.querySelector(".ytp-popup-content");
     if (!popup || !topPanel || !content) return;
 
-    let panel = content.querySelector('.' + PANEL_CLASS);
+    let panel = content.querySelector("." + PANEL_CLASS);
     if (!panel) {
       panel = createPanel();
       content.appendChild(panel);
@@ -830,39 +901,40 @@
 
     adjustingPopup = true;
     savedPopupSize = { width: popup.style.width, height: popup.style.height };
-    topPanel.style.display = 'none';
-    panel.style.display = '';
+    topPanel.style.display = "none";
+    panel.style.display = "";
 
     // Lay it out somewhere roomy first so the row chrome measures at its real
     // size, then pin width and height: YouTube transitions both, and neither
     // animates from `auto`.
-    popup.style.width = MEASURE_WIDTH + 'px';
-    popup.style.height = 'auto';
+    popup.style.width = MEASURE_WIDTH + "px";
+    popup.style.height = "auto";
     const width = requiredPanelWidth(panel);
     // A zero measurement means the popup was torn down underneath us. Leaving
     // 0px inline would make it invisible for good, so keep what YouTube had.
     if (width > 0) {
-      popup.style.width = width + 'px';
-      popup.style.height = Math.ceil(panel.getBoundingClientRect().height) + 'px';
+      popup.style.width = width + "px";
+      popup.style.height =
+        Math.ceil(panel.getBoundingClientRect().height) + "px";
     } else {
       popup.style.width = savedPopupSize.width;
       popup.style.height = savedPopupSize.height;
     }
     adjustingPopup = false;
     syncMenuItemStates();
-    const first = panel.querySelector('.' + MENU_ITEM_CLASS);
+    const first = panel.querySelector("." + MENU_ITEM_CLASS);
     if (first) first.focus();
   }
 
   function closePanel() {
     const popup = getPopup();
-    const panel = popup && popup.querySelector('.' + PANEL_CLASS);
-    if (!popup || !panel || panel.style.display === 'none') return;
+    const panel = popup && popup.querySelector("." + PANEL_CLASS);
+    if (!popup || !panel || panel.style.display === "none") return;
 
-    panel.style.display = 'none';
+    panel.style.display = "none";
     const topMenu = getSettingsPanelMenu();
-    const topPanel = topMenu && topMenu.closest('.ytp-panel');
-    if (topPanel) topPanel.style.removeProperty('display');
+    const topPanel = topMenu && topMenu.closest(".ytp-panel");
+    if (topPanel) topPanel.style.removeProperty("display");
     if (!topPanel) {
       // Nothing left to go back to; the menu was rebuilt underneath us.
       panel.remove();
@@ -872,7 +944,7 @@
       popup.style.height = savedPopupSize.height;
       savedPopupSize = null;
     }
-    const row = topMenu && topMenu.querySelector('.' + MENU_ROW_CLASS);
+    const row = topMenu && topMenu.querySelector("." + MENU_ROW_CLASS);
     if (row) row.focus();
   }
 
@@ -881,7 +953,7 @@
   // popup observer alone to notice the close was not enough: reopening the gear
   // could land straight back inside our panel.
   function discardStalePanel() {
-    document.querySelectorAll('.' + PANEL_CLASS).forEach((el) => el.remove());
+    document.querySelectorAll("." + PANEL_CLASS).forEach((el) => el.remove());
     savedPopupSize = null;
   }
 
@@ -901,19 +973,19 @@
     const panel = getSettingsPanelMenu();
     // A row that landed anywhere else rides along inside whichever submenu is
     // open, which is exactly the bug this replaced.
-    document.querySelectorAll('.' + MENU_ROW_CLASS).forEach((el) => {
+    document.querySelectorAll("." + MENU_ROW_CLASS).forEach((el) => {
       if (el.parentElement !== panel) el.remove();
     });
-    if (!panel || panel.querySelector('.' + MENU_ROW_CLASS)) return;
+    if (!panel || panel.querySelector("." + MENU_ROW_CLASS)) return;
     discardStalePanel();
     panel.appendChild(createMenuRow());
   }
 
   function syncMenuItemStates() {
-    document.querySelectorAll('.' + MENU_ITEM_CLASS).forEach((el) => {
+    document.querySelectorAll("." + MENU_ITEM_CLASS).forEach((el) => {
       const key = el.dataset.wfsKey;
       if (key in settings) {
-        el.setAttribute('aria-checked', settings[key] ? 'true' : 'false');
+        el.setAttribute("aria-checked", settings[key] ? "true" : "false");
       }
     });
   }
@@ -940,53 +1012,86 @@
     }
   }
 
-  const NON_STICKY_SECONDARY_PROPS = ['width', 'min-width', 'max-width', 'flex', 'position', 'display'];
-  const NON_STICKY_CONTAINER_PROPS = ['width', 'min-width', 'max-width', 'flex', 'overflow'];
-  const NON_STICKY_CHAT_PROPS = ['position', 'top', 'right', 'left', 'width', 'height', 'min-height', 'max-height', 'margin', 'z-index'];
-  const NON_STICKY_FLEXY_PROPS = ['position'];
+  const NON_STICKY_SECONDARY_PROPS = [
+    "width",
+    "min-width",
+    "max-width",
+    "flex",
+    "position",
+    "display",
+  ];
+  const NON_STICKY_CONTAINER_PROPS = [
+    "width",
+    "min-width",
+    "max-width",
+    "flex",
+    "overflow",
+  ];
+  const NON_STICKY_CHAT_PROPS = [
+    "position",
+    "top",
+    "right",
+    "left",
+    "width",
+    "height",
+    "min-height",
+    "max-height",
+    "margin",
+    "z-index",
+  ];
+  const NON_STICKY_FLEXY_PROPS = ["position"];
 
   function applyNonStickyChatLayout() {
-    const flexy = document.querySelector('ytd-watch-flexy');
-    const secondary = document.querySelector('ytd-watch-flexy #secondary');
-    const chatContainer = document.querySelector('ytd-watch-flexy #chat-container') ||
-                          document.querySelector('ytd-watch-flexy div.chat-container');
+    const flexy = document.querySelector("ytd-watch-flexy");
+    const secondary = document.querySelector("ytd-watch-flexy #secondary");
+    const chatContainer =
+      document.querySelector("ytd-watch-flexy #chat-container") ||
+      document.querySelector("ytd-watch-flexy div.chat-container");
     const chat = getChatElement();
     const want = !!(isActive() && isChatVisible() && !settings.stickyChat);
-    const width = (settings.chatWidth || 400) + 'px';
 
     if (flexy) {
-      if (want) flexy.style.setProperty('position', 'relative', 'important');
+      if (want) flexy.style.setProperty("position", "relative", "important");
       else NON_STICKY_FLEXY_PROPS.forEach((p) => flexy.style.removeProperty(p));
     }
 
     if (secondary) {
-      if (want) secondary.style.setProperty('display', 'none', 'important');
-      else NON_STICKY_SECONDARY_PROPS.forEach((p) => secondary.style.removeProperty(p));
+      if (want) secondary.style.setProperty("display", "none", "important");
+      else
+        NON_STICKY_SECONDARY_PROPS.forEach((p) =>
+          secondary.style.removeProperty(p),
+        );
     }
 
     if (chatContainer) {
       if (want) {
-        chatContainer.style.setProperty('width', '0', 'important');
-        chatContainer.style.setProperty('min-width', '0', 'important');
-        chatContainer.style.setProperty('max-width', '0', 'important');
-        chatContainer.style.setProperty('flex', '0 0 0', 'important');
-        chatContainer.style.setProperty('overflow', 'visible', 'important');
+        chatContainer.style.setProperty("width", "0", "important");
+        chatContainer.style.setProperty("min-width", "0", "important");
+        chatContainer.style.setProperty("max-width", "0", "important");
+        chatContainer.style.setProperty("flex", "0 0 0", "important");
+        chatContainer.style.setProperty("overflow", "visible", "important");
       } else {
-        NON_STICKY_CONTAINER_PROPS.forEach((p) => chatContainer.style.removeProperty(p));
+        NON_STICKY_CONTAINER_PROPS.forEach((p) =>
+          chatContainer.style.removeProperty(p),
+        );
       }
     }
 
     if (chat) {
       if (want) {
-        chat.style.setProperty('position', 'absolute', 'important');
-        chat.style.setProperty('top', '0', 'important');
-        chat.style.setProperty('right', '0', 'important');
-        chat.style.setProperty('left', 'auto', 'important');
-        chat.style.setProperty('width', 'var(--wfs-chat-width, 400px)', 'important');
-        chat.style.setProperty('height', '100vh', 'important');
-        chat.style.setProperty('max-height', '100vh', 'important');
-        chat.style.setProperty('margin', '0', 'important');
-        chat.style.setProperty('z-index', '800', 'important');
+        chat.style.setProperty("position", "absolute", "important");
+        chat.style.setProperty("top", "0", "important");
+        chat.style.setProperty("right", "0", "important");
+        chat.style.setProperty("left", "auto", "important");
+        chat.style.setProperty(
+          "width",
+          "var(--wfs-chat-width, 400px)",
+          "important",
+        );
+        chat.style.setProperty("height", "100vh", "important");
+        chat.style.setProperty("max-height", "100vh", "important");
+        chat.style.setProperty("margin", "0", "important");
+        chat.style.setProperty("z-index", "800", "important");
       } else {
         NON_STICKY_CHAT_PROPS.forEach((p) => chat.style.removeProperty(p));
       }
@@ -994,17 +1099,17 @@
   }
 
   function isPlayerMenuOpen() {
-    return Array.from(document.querySelectorAll('.ytp-settings-menu, .ytp-popup')).some(isShown);
+    return Array.from(
+      document.querySelectorAll(".ytp-settings-menu, .ytp-popup"),
+    ).some(isShown);
   }
 
   let pending = false;
-  let workPasses = 0;
   function scheduleWork() {
     if (pending) return;
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      workPasses += 1;
       const host = controlHost();
       injectButton(host);
       injectChatButton(host);
@@ -1022,15 +1127,20 @@
   }
 
   document.addEventListener(
-    'keydown',
+    "keydown",
     (e) => {
       const t = e.target;
-      if (t && t.matches && t.matches('input, textarea, [contenteditable="true"]')) return;
+      if (
+        t &&
+        t.matches &&
+        t.matches('input, textarea, [contenteditable="true"]')
+      )
+        return;
       if (matchesHotkey(e, settings.hotkey)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         toggle();
-      } else if (e.key === 'Escape' && isActive()) {
+      } else if (e.key === "Escape" && isActive()) {
         // Swallowed whether or not it exits. YouTube reads Esc as "leave the
         // enlarged layout" and drops theater mode, which watchTheaterState
         // would then take for the user leaving theater and exit anyway, so
@@ -1042,11 +1152,11 @@
         if (settings.exitOnEscape) setActive(false);
       }
     },
-    true
+    true,
   );
 
   const TOP_HOVER_THRESHOLD = 30;
-  const MASTHEAD_REVEAL_CLASS = 'wfs-masthead-revealed';
+  const MASTHEAD_REVEAL_CLASS = "wfs-masthead-revealed";
   // Reaching the top strip reveals the masthead, and moving back down hides it.
   // The pointer can also leave through the top of the window into the browser's
   // own toolbar, and mousemove stops firing there, so that exit needs a timer:
@@ -1061,7 +1171,7 @@
     document.documentElement.classList.toggle(MASTHEAD_REVEAL_CLASS, on);
   }
 
-  document.addEventListener('mousemove', (e) => {
+  document.addEventListener("mousemove", (e) => {
     if (!isActive() || !settings.hideMasthead) return;
     const html = document.documentElement;
     const revealed = html.classList.contains(MASTHEAD_REVEAL_CLASS);
@@ -1069,7 +1179,7 @@
       if (!revealed) revealMasthead(true);
       else clearTimeout(mastheadHideTimer);
     } else if (revealed) {
-      const masthead = document.querySelector('#masthead-container');
+      const masthead = document.querySelector("#masthead-container");
       const bottom = (masthead && masthead.offsetHeight) || 56;
       if (e.clientY > bottom + 20) revealMasthead(false);
       else clearTimeout(mastheadHideTimer);
@@ -1080,21 +1190,25 @@
   // entirely. Nothing else will tell us to put the bar away. Focus stays
   // respected either way, since content.css keeps the masthead up on
   // :focus-within for as long as the search box holds the caret.
-  document.documentElement.addEventListener('mouseleave', () => {
+  document.documentElement.addEventListener("mouseleave", () => {
     if (!isActive() || !settings.hideMasthead) return;
-    if (!document.documentElement.classList.contains(MASTHEAD_REVEAL_CLASS)) return;
+    if (!document.documentElement.classList.contains(MASTHEAD_REVEAL_CLASS))
+      return;
     clearTimeout(mastheadHideTimer);
-    mastheadHideTimer = setTimeout(() => revealMasthead(false), MASTHEAD_HIDE_DELAY_MS);
+    mastheadHideTimer = setTimeout(
+      () => revealMasthead(false),
+      MASTHEAD_HIDE_DELAY_MS,
+    );
   });
 
   function isWatchPage() {
     // Anchored: a substring match also took channel URLs such as
     // /c/watchmojo, whose featured video player has no watch container.
     const p = location.pathname;
-    return p === '/watch' || p.startsWith('/live/') || p.startsWith('/clip/');
+    return p === "/watch" || p.startsWith("/live/") || p.startsWith("/clip/");
   }
 
-  window.addEventListener('yt-navigate-finish', () => {
+  window.addEventListener("yt-navigate-finish", () => {
     // Deliberately no URL — which video is being watched is none of our business.
     lastAutoSrc = null;
     if (!isWatchPage() && isActive()) {
@@ -1109,7 +1223,7 @@
   });
 
   loadSettings().then(() => {
-    LOG('settings loaded', settings);
+    LOG("settings loaded", settings);
     scheduleWork();
   });
 })();

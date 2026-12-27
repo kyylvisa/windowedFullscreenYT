@@ -53,7 +53,10 @@ html.wfs-active.wfs-scrollable body {
 
 html.wfs-active #full-bleed-container,
 html.wfs-active ytd-app ytd-watch #player.ytd-watch,
-html.wfs-active ytd-app ytd-watch-grid #player-full-bleed-container.ytd-watch-grid {
+html.wfs-active
+  ytd-app
+  ytd-watch-grid
+  #player-full-bleed-container.ytd-watch-grid {
   height: 100vh !important;
   max-height: 100vh !important;
   min-height: 0 !important;
@@ -100,7 +103,9 @@ html.wfs-active.wfs-chat-visible.wfs-sticky-chat ytd-watch-flexy #primary {
   padding-right: 0 !important;
 }
 
-html.wfs-active.wfs-chat-visible:not(.wfs-sticky-chat) ytd-watch-flexy #secondary {
+html.wfs-active.wfs-chat-visible:not(.wfs-sticky-chat)
+  ytd-watch-flexy
+  #secondary {
   position: static !important;
   width: var(--wfs-chat-width, 400px) !important;
   min-width: var(--wfs-chat-width, 400px) !important;
@@ -109,12 +114,12 @@ html.wfs-active.wfs-chat-visible:not(.wfs-sticky-chat) ytd-watch-flexy #secondar
   top: auto !important;
 }
 
-html.wfs-active.wfs-chat-visible:not(.wfs-sticky-chat) ytd-live-chat-frame#chat {
+html.wfs-active.wfs-chat-visible:not(.wfs-sticky-chat)
+  ytd-live-chat-frame#chat {
   position: static !important;
   width: 100% !important;
   top: auto !important;
 }
-
 
 #wfs-chat-resize {
   display: none;
@@ -188,20 +193,28 @@ html.wfs-active.wfs-hide-masthead ytd-masthead:focus-within {
    in the middle of the morph. It is clipped to nothing, though, so the page is
    one window tall and a scrollIntoView or Tab into the sidebar has nowhere to
    scroll to. `clip` rather than `hidden`: it is not a scroll container. */
-html.wfs-active:not(.wfs-scrollable):not(.wfs-chat-visible) ytd-watch-flexy #columns {
+html.wfs-active:not(.wfs-scrollable):not(.wfs-chat-visible)
+  ytd-watch-flexy
+  #columns {
   height: 0 !important;
   overflow: clip !important;
 }
 
-html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible) ytd-watch-flexy #secondary {
+html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible)
+  ytd-watch-flexy
+  #secondary {
   display: none !important;
 }
 
-html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible) ytd-watch-flexy #columns {
+html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible)
+  ytd-watch-flexy
+  #columns {
   display: block !important;
 }
 
-html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible) ytd-watch-flexy #primary {
+html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible)
+  ytd-watch-flexy
+  #primary {
   width: 100% !important;
   max-width: none !important;
   margin-right: 0 !important;
@@ -209,8 +222,12 @@ html.wfs-active.wfs-scrollable.wfs-hide-sidebar:not(.wfs-chat-visible) ytd-watch
   box-sizing: border-box !important;
 }
 
-html.wfs-active:not(.wfs-scrollable).wfs-hide-comments ytd-watch-flexy #comments,
-html.wfs-active:not(.wfs-scrollable).wfs-hide-comments ytd-watch-flexy ytd-comments,
+html.wfs-active:not(.wfs-scrollable).wfs-hide-comments
+  ytd-watch-flexy
+  #comments,
+html.wfs-active:not(.wfs-scrollable).wfs-hide-comments
+  ytd-watch-flexy
+  ytd-comments,
 html.wfs-morphing ytd-watch-flexy #comments,
 html.wfs-morphing ytd-watch-flexy ytd-comments {
   display: none !important;

@@ -5,18 +5,26 @@
 // The fixtures are the right-hand control group as those reports and the
 // current player describe it.
 
-const test = require('node:test');
-const assert = require('node:assert');
+const test = require("node:test");
+const assert = require("node:assert");
 
-const { WFS_THEATER_BUTTON } = require('../controls.js');
+const { WFS_THEATER_BUTTON } = require("../controls.js");
 
 // Just enough DOM for these selectors: tags, classes, ids, descendant
 // combinators and selector lists. Node has no DOM and the repo takes no
 // dependencies.
 function parse(html) {
-  const root = { tag: '#root', classes: [], id: '', children: [], parent: null };
+  const root = {
+    tag: "#root",
+    classes: [],
+    id: "",
+    children: [],
+    parent: null,
+  };
   let node = root;
-  for (const [, close, tag, attrs] of html.matchAll(/<(\/?)([\w-]+)([^>]*)>/g)) {
+  for (const [, close, tag, attrs] of html.matchAll(
+    /<(\/?)([\w-]+)([^>]*)>/g,
+  )) {
     if (close) {
       node = node.parent;
       continue;
@@ -26,7 +34,7 @@ function parse(html) {
     const el = {
       tag,
       classes: cls ? cls[1].split(/\s+/) : [],
-      id: id ? id[1] : '',
+      id: id ? id[1] : "",
       children: [],
       parent: node,
     };
@@ -38,15 +46,15 @@ function parse(html) {
 
 function matchesCompound(el, compound) {
   for (const [, kind, name] of compound.matchAll(/([.#]?)([\w-]+)/g)) {
-    if (kind === '.' && !el.classes.includes(name)) return false;
-    if (kind === '#' && el.id !== name) return false;
-    if (kind === '' && el.tag !== name) return false;
+    if (kind === "." && !el.classes.includes(name)) return false;
+    if (kind === "#" && el.id !== name) return false;
+    if (kind === "" && el.tag !== name) return false;
   }
   return true;
 }
 
 function matches(el, selector) {
-  return selector.split(',').some((part) => {
+  return selector.split(",").some((part) => {
     const steps = part.trim().split(/\s+/).reverse();
     if (!matchesCompound(el, steps[0])) return false;
     let at = el.parent;
@@ -100,21 +108,24 @@ const LEGACY_BAR = `
   </div>
 </div>`;
 
-test('the migrated bar resolves to the injected theater button', () => {
+test("the migrated bar resolves to the injected theater button", () => {
   const btn = querySelector(parse(MIGRATED_BAR), WFS_THEATER_BUTTON);
-  assert.ok(btn, 'no theater control found');
-  assert.equal(btn.tag, 'button');
-  assert.ok(btn.classes.includes('ytwPlayerIconButtonHost'));
+  assert.ok(btn, "no theater control found");
+  assert.equal(btn.tag, "button");
+  assert.ok(btn.classes.includes("ytwPlayerIconButtonHost"));
 });
 
-test('the legacy bar still resolves to the size button', () => {
+test("the legacy bar still resolves to the size button", () => {
   const btn = querySelector(parse(LEGACY_BAR), WFS_THEATER_BUTTON);
-  assert.ok(btn.classes.includes('ytp-size-button'));
+  assert.ok(btn.classes.includes("ytp-size-button"));
 });
 
-test('an injected control that renders nothing is not a theater button', () => {
+test("an injected control that renders nothing is not a theater button", () => {
   // YouTube leaves the slot empty while theater mode is unavailable, which is
   // the 0.5.4 report with ytp-injected-control:0.
-  const empty = MIGRATED_BAR.replace(/<yt-theater-mode-button[\s\S]*?<\/yt-theater-mode-button>/, '');
+  const empty = MIGRATED_BAR.replace(
+    /<yt-theater-mode-button[\s\S]*?<\/yt-theater-mode-button>/,
+    "",
+  );
   assert.equal(querySelector(parse(empty), WFS_THEATER_BUTTON), null);
 });

@@ -9,12 +9,12 @@
 // letter printed on the keycap rather than the QWERTY position.
 
 function wfsCodeKey(code) {
-  const m = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(code || '');
-  return m ? (m[1] || m[2]) : null;
+  const m = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(code || "");
+  return m ? m[1] || m[2] : null;
 }
 
 function wfsEventKey(e) {
-  const key = e.key || '';
+  const key = e.key || "";
   if (key.length === 1 && !/^[\x20-\x7e]$/.test(key)) {
     const physical = wfsCodeKey(e.code);
     if (physical) return physical;
@@ -22,6 +22,6 @@ function wfsEventKey(e) {
   return key;
 }
 
-if (typeof module !== 'undefined' && module.exports) {
+if (typeof module !== "undefined" && module.exports) {
   module.exports = { wfsCodeKey, wfsEventKey };
 }

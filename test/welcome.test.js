@@ -3,14 +3,14 @@
 // The welcome tab opens once, on a fresh install. Opening it on every update
 // would put a tab in front of every existing user each release.
 
-const test = require('node:test');
-const assert = require('node:assert');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
-const ROOT = path.join(__dirname, '..');
-const BACKGROUND = fs.readFileSync(path.join(ROOT, 'background.js'), 'utf8');
+const ROOT = path.join(__dirname, "..");
+const BACKGROUND = fs.readFileSync(path.join(ROOT, "background.js"), "utf8");
 
 // Runs background.js against a stub of the extension API and returns what the
 // onInstalled handler did.
@@ -18,35 +18,57 @@ function install(details) {
   const opened = [];
   let onInstalled;
   const chrome = {
-    runtime: { onInstalled: { addListener: (fn) => { onInstalled = fn; } } },
-    tabs: { create: async (props) => { opened.push(props.url); } },
+    runtime: {
+      onInstalled: {
+        addListener: (fn) => {
+          onInstalled = fn;
+        },
+      },
+    },
+    tabs: {
+      create: async (props) => {
+        opened.push(props.url);
+      },
+    },
   };
   vm.runInNewContext(BACKGROUND, { chrome });
   onInstalled(details);
   return { opened };
 }
 
-test('a fresh install opens the welcome page', () => {
-  assert.deepEqual(install({ reason: 'install' }).opened, ['welcome.html']);
+test("a fresh install opens the welcome page", () => {
+  assert.deepEqual(install({ reason: "install" }).opened, ["welcome.html"]);
 });
 
-test('an update does not open the welcome page', () => {
-  assert.deepEqual(install({ reason: 'update', previousVersion: '1.1.0' }).opened, []);
+test("an update does not open the welcome page", () => {
+  assert.deepEqual(
+    install({ reason: "update", previousVersion: "1.1.0" }).opened,
+    [],
+  );
 });
 
-test('a browser update or reload does not open the welcome page', () => {
-  assert.deepEqual(install({ reason: 'browser_update' }).opened, []);
-  assert.deepEqual(install({ reason: 'chrome_update' }).opened, []);
-  assert.deepEqual(install({ reason: 'update', previousVersion: '1.2.0' }).opened, []);
+test("a browser update or reload does not open the welcome page", () => {
+  assert.deepEqual(install({ reason: "browser_update" }).opened, []);
+  assert.deepEqual(install({ reason: "chrome_update" }).opened, []);
+  assert.deepEqual(
+    install({ reason: "update", previousVersion: "1.2.0" }).opened,
+    [],
+  );
 });
 
-test('the welcome page only loads files that ship', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'welcome.html'), 'utf8');
+test("the welcome page only loads files that ship", () => {
+  const html = fs.readFileSync(path.join(ROOT, "welcome.html"), "utf8");
   const refs = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]);
-  const { ignoreFiles } = require('../web-ext-config.cjs');
-  assert.ok(refs.includes('welcome.js'));
+  const { ignoreFiles } = require("../web-ext-config.cjs");
+  assert.ok(refs.includes("welcome.js"));
   for (const ref of refs) {
-    assert.ok(fs.existsSync(path.join(ROOT, ref)), ref + ' is referenced but missing');
-    assert.ok(!ignoreFiles.includes(ref.split('/')[0]), ref + ' is left out of the package');
+    assert.ok(
+      fs.existsSync(path.join(ROOT, ref)),
+      ref + " is referenced but missing",
+    );
+    assert.ok(
+      !ignoreFiles.includes(ref.split("/")[0]),
+      ref + " is left out of the package",
+    );
   }
 });
