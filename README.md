@@ -42,10 +42,15 @@ Built for ultrawide and dual-monitor users who lose real estate to YouTube's let
 - **Hover-to-reveal masthead** — search bar fades in when you move the cursor to the top edge
 - **Live chat side-panel** — dedicated chat toggle button on live/post-live videos with a draggable resize handle. Choose sticky chat (always pinned to right) or non-sticky (scrolls with the page)
 - **Native YouTube integration** — a "Window fullscreen" entry in YouTube's own gear menu, opening a panel built from YouTube's markup
+- **Welcome page on first install** — shows the hotkey and where the settings are. Updates do not reopen it
 - **Follows your system light/dark preference**, with visible focus rings throughout
 - **Smooth transitions** that respect `prefers-reduced-motion`
 
-Every feature is free, forever — no paywall, no subscription, no nag prompts. Open source (MIT). Zero runtime dependencies, no build step.
+Every feature is free, forever — no paywall, no subscription, no nag prompts. Open source (MIT). Zero runtime dependencies and no build step; ESLint and Prettier are development-only tooling.
+
+## Privacy
+
+No telemetry, analytics, or data collection: the extension collects and transmits no user, page, video, or diagnostic data. It asks only for the `storage` permission, runs only on youtube.com, keeps settings in the browser's sync storage, and declares `data_collection_permissions: ["none"]` in the manifest. A test guards the shipped code against reintroducing collection or transmission. See the [Privacy Policy](https://docs.dorzairi.com/docs/5a8eb82d-4734-4ca3-8a4c-7d19c06787ce/) for details.
 
 ## Install
 
@@ -57,44 +62,26 @@ Every feature is free, forever — no paywall, no subscription, no nag prompts. 
 2. Open `about:debugging` → "This Firefox" → "Load Temporary Add-on"
 3. Select `manifest.json` from the cloned folder
 
-## Documentation
-
-The docs live on docs.dorzairi.com and are edited there, not in this repo.
-
-- [User Guide](https://docs.dorzairi.com/docs/db7a214e-9481-4f93-b30b-8f4b62e50166/)
-- [Privacy Policy](https://docs.dorzairi.com/docs/5a8eb82d-4734-4ca3-8a4c-7d19c06787ce/)
-- [Architecture](https://docs.dorzairi.com/docs/86e67596-ca8b-4019-a552-7823d5eea0e7/)
-- [Release & CI](https://docs.dorzairi.com/docs/813577bb-f376-46bb-be1e-d4f184993e7a/)
-- [Contributing](https://docs.dorzairi.com/docs/cb625781-8963-422a-9f92-ca91e5102703/)
-
 ## Why this exists
 
 The incumbent extension (YouTube Windowed FullScreen by navi.jador) pioneered the windowed-fullscreen pattern but moved core features behind a paywall in v4.7. The community noticed — the AMO reviews are bimodal, split between users who love the feature and users who feel rug-pulled. This extension ships every previously-paid feature for free, with the source open for inspection.
 
+The original project removed the paywall, but the immediate upstream added opt-in breakage-report telemetry in 0.3.0. This fork removes that telemetry entirely: it collects and transmits no user, page, video, or diagnostic data.
+
 ## Settings
 
-Open settings by clicking the toolbar icon (after pinning the extension), or use the **Window fullscreen** entry inside YouTube's gear menu for the common toggles:
+Open settings by clicking the toolbar icon (after pinning the extension), or use the **Window fullscreen** entry inside YouTube's gear menu for the common toggles. Settings sync across your signed-in browsers and can be reset to defaults from the same page:
 
-| Setting          | Default   | Description                                                                                                                          |
-| ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `hotkey`         | `Shift+F` | Toggle hotkey, modifier combos supported (e.g. `Ctrl+Alt+W`)                                                                         |
-| `autoToggle`     | off       | Auto-enter windowed fullscreen on each new video                                                                                     |
-| `scrollableMode` | off       | Allow scrolling beneath the player to reach comments                                                                                 |
-| `stickyChat`     | on        | Pin chat to the right edge (live videos); off = chat scrolls with page                                                               |
-| `hideMasthead`   | on        | Hide YouTube's top bar (hover to reveal)                                                                                             |
-| `hideSidebar`    | on        | Hide related videos sidebar. Stays visible while live chat is open, since chat lives in that column; hides again once you close chat |
-| `hideComments`   | on        | Hide comments (ignored in scrollable mode)                                                                                           |
-
-## Support
-
-This extension is free and will stay free. If it's useful to you, consider supporting development:
-
-- [GitHub Sponsors](https://github.com/sponsors/MashdorDev)
-- [Ko-fi](https://ko-fi.com/dorzairidev)
-
-If you like Window Fullscreen, try [ReadFollow](https://github.com/MashdorDev/readfollow) by the same developer: text to speech that highlights each word on the page as it reads, so you can follow along ([Firefox](https://addons.mozilla.org/firefox/addon/readfollow-text-to-speech-with/)).
-
-Made by [Dor Zairi](https://dorzairi.com).
+| Setting          | Default   | Description                                                                                                                                                                                            |
+| ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `hotkey`         | `Shift+F` | Toggle hotkey, modifier combos supported (e.g. `Ctrl+Alt+W`)                                                                                                                                           |
+| `autoToggle`     | off       | Auto-enter windowed fullscreen on each new video                                                                                                                                                       |
+| `scrollableMode` | off       | Allow scrolling beneath the player to reach comments                                                                                                                                                   |
+| `exitOnEscape`   | on        | Exit windowed fullscreen with `Esc`; off keeps the player enlarged (the hotkey and player button still exit)                                                                                           |
+| `stickyChat`     | on        | Pin chat to the right edge (live videos); off = chat scrolls with page                                                                                                                                 |
+| `hideMasthead`   | on        | Hide YouTube's top bar (hover to reveal)                                                                                                                                                               |
+| `hideSidebar`    | on        | Hide related videos sidebar — only applies in Scrollable mode, where the sidebar is reachable. Stays visible while live chat is open, since chat lives in that column; hides again once you close chat |
+| `hideComments`   | on        | Hide comments (ignored in scrollable mode)                                                                                                                                                             |
 
 ## Contributing
 
