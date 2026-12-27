@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Release notes in the popup.** The "What's new" notice and the collapsible release-notes
   section, along with the toolbar update dot, are gone. `CHANGELOG.md` remains the record of
   what changed.
+- **Google Chrome support and publishing.** The extension is now Firefox-only: the Chrome
+  manifest background service worker, Chrome store links, and Chrome-only screenshot capture
+  tooling are removed, and CI no longer publishes to the Chrome Web Store. The existing Chrome
+  Web Store listing and Chrome publishing credentials must be cleaned up outside this repo.
 
 ## [0.5.5] - 2026-12-24
 
