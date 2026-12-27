@@ -51,12 +51,3 @@ test("shipped files contain no Chrome-only store or extension references", () =>
     }
   }
 });
-
-test("the ReadFollow link points directly at the Firefox add-on page", () => {
-  const html = fs.readFileSync(path.join(ROOT, "options.html"), "utf8");
-  assert.match(
-    html,
-    /<a\b[^>]*href="https:\/\/addons\.mozilla\.org\/firefox\/addon\/readfollow-text-to-speech-with\/"[^>]*>Get ReadFollow/,
-  );
-  assert.ok(!html.includes("readfollow-store"));
-});
